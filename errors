@@ -1,16 +1,450 @@
-20261211 03:19:11.202(UTC) INFO: (AWT-EventQueue-1|43) Strategies dialog: com.example.iceberg.bookmap.YmIcebergLifecycle true
-20261211 03:19:11.203(UTC) WARN: (AWT-EventQueue-1|43) Enabled for YMZ6.CBOT@RITHMIC true - started (Simplified L1)
-20261211 03:19:11.217(UTC) INFO: (AWT-EventQueue-1|43) [YM Iceberg Lifecycle YMZ6.CBOT@RITHMIC] Enabled. Waiting for MBO snapshot and passive trade IDs. Blue labels count observed executions; hidden reserve is unknown. E/C endings are inferred from the observed sequence; U is an ambiguous removal.
-20261211 03:19:11.218(UTC) WARN: (AWT-EventQueue-1|43) Enabled for YMZ6.CBOT@RITHMIC true - complete (Simplified L1)
-20261211 03:19:11.237(UTC) INFO: (Generator events reader|468) Start reading catchup data for custom.com.example.iceberg.bookmap.YmIcebergLifecycle#YMZ6.CBOT@RITHMIC
-20261211 03:19:11.241(UTC) WARN: (Generator events processing|469) [YM Iceberg Lifecycle YMZ6.CBOT@RITHMIC] Waiting for suitable data: snapshot=false, MBO messages=0, trades with IDs=0, trades without IDs=0.
-20261211 03:19:11.265(UTC) INFO: (Generator events reader|468) Stop events flow. Creating CountDownLatch with 1, reason = generating for custom.com.example.iceberg.bookmap.YmIcebergLifecycle#YMZ6.CBOT@RITHMIC
-20261211 03:19:11.265(UTC) INFO: (BlockingExecutor-1-thread-1|189) Data block: true
-20261211 03:19:11.266(UTC) INFO: (Generator events reader|468) CountDownLatch await ended, reason = generating for custom.com.example.iceberg.bookmap.YmIcebergLifecycle#YMZ6.CBOT@RITHMIC
-20261211 03:19:11.313(UTC) INFO: (Generator events processing|469) [YM Iceberg Lifecycle YMZ6.CBOT@RITHMIC] MBO and passive trade IDs observed. Lifecycle view is running. Data availability is not a validation of exact detection parity.
-20261211 03:19:11.567(UTC) INFO: (Generator events reader|468) Catching up finished
-20261211 03:19:11.568(UTC) INFO: (Generator events reader|468) Catchup data firstEvent: InstrumentAddedEvent [time=1796913730000000000, alias=YMZ6.CBOT@RITHMIC, instrumentInfo=InstrumentInfo [InstrumentCoreInfo [symbol=YMZ6, exchange=CBOT, type=@RITHMIC], pips=1.0, multiplier=5.0, fullName=YMZ6.CBOT - Mini-sized Dow Futures ($5), isFullDepth=true, sizeMultiplier=1.0, recordingTag=null, dataDelay=0, defaultLotSize=0]], lastEvent: t: 1796959151200836300
-20261211 03:19:11.570(UTC) INFO: (Generator events reader|468) Restoring previous tree state after reading catchup data
-20261211 03:19:11.570(UTC) INFO: (Generator events reader|468) Skipping generated events before Fri Dec 11 04:19:11 CET 2026(1796959151237523800) for custom.com.example.iceberg.bookmap.YmIcebergLifecycle#YMZ6.CBOT@RITHMIC, catchup current time=1796959151237523800
-20261211 03:19:11.571(UTC) INFO: (Generator events reader|468) Resuming events flow, reason = generating for custom.com.example.iceberg.bookmap.YmIcebergLifecycle#YMZ6.CBOT@RITHMIC
-20261211 03:19:11.571(UTC) INFO: (BlockingExecutor-1-thread-1|189) Data block: false
+20261211 08:13:51.301(UTC) INFO: [LOG](AWT-EventQueue-1|43) Working directory: C:\Users\Gregski\AppData\Local\Bookmap\Config
+20261211 08:13:51.302(UTC) INFO: [LOG](AWT-EventQueue-1|43) Log Level: INFO
+20261211 08:13:51.303(UTC) INFO: [LOG](AWT-EventQueue-1|43) common filename: C:\Users\Gregski\AppData\Local\Bookmap\Logs\log_20261211_081338_659-common-01.txt
+20261211 08:13:51.303(UTC) INFO: [LOG](AWT-EventQueue-1|43) trading filename: C:\Users\Gregski\AppData\Local\Bookmap\Logs\log_20261211_081338_659-trading.txt
+20261211 08:13:51.304(UTC) INFO: [VERSION](AWT-EventQueue-1|43) 8.0.0 build:11
+20261211 08:13:51.304(UTC) INFO: [ARCH](AWT-EventQueue-1|43) 
+20261211 08:13:51.347(UTC) INFO: (AWT-EventQueue-1|43) Loading strategy/indicator velox.api.layer1.layers.Layer1ApiLargeTradesAlerter velox.api.layer1.layers.Layer1ApiLargeTradesAlerter addToLayers: false
+20261211 08:13:51.438(UTC) INFO: (AWT-EventQueue-1|43) Strategy was loaded aware of the API agreement: Large trades alert, isLowRisk: true
+20261211 08:13:51.446(UTC) INFO: (AWT-EventQueue-1|43) Loading strategy/indicator velox.api.layer1.layers.Layer1ApiLargeTradesAlerter velox.api.layer1.layers.Layer1ApiLargeTradesAlerter addToLayers: false
+20261211 08:13:51.446(UTC) INFO: (AWT-EventQueue-1|43) Strategy was loaded aware of the API agreement: Large trades alert, isLowRisk: true
+20261211 08:13:51.456(UTC) INFO: (AWT-EventQueue-1|43) Loading strategy/indicator C:\Users\Gregski\AppData\Local\Bookmap\Python\build\ofi-pressure-bookmap-1.3.0.jar com.ofipressure.bookmap.OfiPressureAddon addToLayers: false
+20261211 08:13:51.479(UTC) INFO: (AWT-EventQueue-1|43) Strategy was loaded aware of the API agreement: OFI Pressure - 1 Minute Bubbles (Research v1.3.0), isLowRisk: false
+20261211 08:13:51.487(UTC) WARN: (AWT-EventQueue-1|43) Might be a broken workspace! No plugin info was found for com.bookmap.addons.avwap.Avwap! Skipping...
+20261211 08:13:51.490(UTC) INFO: (AWT-EventQueue-1|43) Loading strategy/indicator C:\Users\Gregski\AppData\Local\Bookmap\Python\build\session-vwap-1.0.2.jar com.gregory.bookmap.vwap.SessionVwap addToLayers: false
+20261211 08:13:51.502(UTC) INFO: (AWT-EventQueue-1|43) Strategy was loaded aware of the API agreement: Session VWAP - New York DST, isLowRisk: false
+20261211 08:13:51.511(UTC) INFO: (AWT-EventQueue-1|43) Loading strategy/indicator C:\Users\Gregski\AppData\Local\Bookmap\Python\build\atr-liquidity-bookmap-8.0-b11-1.0.2.jar io.atrliquidity.BookmapAtrLiquidity addToLayers: false
+20261211 08:13:51.525(UTC) INFO: (AWT-EventQueue-1|43) Strategy was loaded aware of the API agreement: ATR Range Liquidity, isLowRisk: false
+20261211 08:13:51.534(UTC) INFO: (AWT-EventQueue-1|43) Loading strategy/indicator C:\Users\Gregski\AppData\Local\Bookmap\Python\build\RollingAndNewYorkVolumeProfile-1.2.2.jar com.rollingprofile.bookmap.RollingProfileAddon addToLayers: false
+20261211 08:13:51.557(UTC) INFO: (AWT-EventQueue-1|43) Strategy was loaded aware of the API agreement: Volume Profiles — Rolling + New York, isLowRisk: false
+20261211 08:13:51.568(UTC) INFO: (AWT-EventQueue-1|43) Loading strategy/indicator C:\Users\Gregski\AppData\Local\Bookmap\Python\build\ym-iceberg-lifecycle-0.3.0.jar com.example.iceberg.bookmap.YmIcebergLifecycle addToLayers: false
+20261211 08:13:51.578(UTC) INFO: (AWT-EventQueue-1|43) Strategy was loaded aware of the API agreement: YM Iceberg Lifecycle - independent, isLowRisk: false
+20261211 08:13:52.403(UTC) INFO: (pool-6-thread-1|120) new SymbolsMapper instance created
+20261211 08:13:52.694(UTC) INFO: [CalloutManager](AWT-EventQueue-1|43) registered callout: CONNECTIONS_BUTTON, previously registered isNull: true
+20261211 08:13:52.858(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=du, width=993, height=37
+20261211 08:13:52.859(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=du, reservedSpace=40
+20261211 08:13:52.860(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=du, tabsPanel preferredSize before=java.awt.Dimension[width=121,height=36]
+20261211 08:13:52.860(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=du, initial preferredSize=java.awt.Dimension[width=953,height=36]
+20261211 08:13:52.878(UTC) INFO: (AWT-EventQueue-1|43) Loading strategy/indicator C:\Users\Gregski\AppData\Local\Bookmap\Python\build\ofi-pressure-bookmap-1.3.0.jar com.ofipressure.bookmap.OfiPressureAddon addToLayers: true
+20261211 08:13:52.881(UTC) INFO: (AWT-EventQueue-1|43) Loading strategy/indicator C:\Users\Gregski\AppData\Local\Bookmap\Python\build\session-vwap-1.0.2.jar com.gregory.bookmap.vwap.SessionVwap addToLayers: true
+20261211 08:13:52.882(UTC) INFO: (AWT-EventQueue-1|43) Loading strategy/indicator C:\Users\Gregski\AppData\Local\Bookmap\Python\build\ym-iceberg-lifecycle-0.3.0.jar com.example.iceberg.bookmap.YmIcebergLifecycle addToLayers: true
+20261211 08:13:52.883(UTC) INFO: (AWT-EventQueue-1|43) Loading strategy/indicator velox.api.layer1.layers.Layer1ApiLargeTradesAlerter velox.api.layer1.layers.Layer1ApiLargeTradesAlerter addToLayers: true
+20261211 08:13:52.920(UTC) INFO: (AWT-EventQueue-1|43) isWorkspaceLoadingInProgress=true
+20261211 08:13:52.924(UTC) INFO: (AWT-EventQueue-1|43) no new connections
+20261211 08:13:53.130(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, width=851, height=36
+20261211 08:13:53.130(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, reservedSpace=201
+20261211 08:13:53.131(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, tabsPanel preferredSize before=java.awt.Dimension[width=0,height=0]
+20261211 08:13:53.131(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, initial preferredSize=java.awt.Dimension[width=650,height=0]
+20261211 08:13:53.148(UTC) INFO: [PLATFORM](AWT-EventQueue-1|43) Multiplatform
+20261211 08:13:53.148(UTC) INFO: [LIVE](AWT-EventQueue-1|43) true
+20261211 08:13:53.149(UTC) INFO: [REAL TRADING](AWT-EventQueue-1|43) true
+20261211 08:13:53.149(UTC) INFO: [DATA RECORDING](AWT-EventQueue-1|43) true
+20261211 08:13:53.150(UTC) INFO: [ORDERS RECORDING](AWT-EventQueue-1|43) true
+20261211 08:13:53.150(UTC) INFO: [WORKING DIR](AWT-EventQueue-1|43) C:\Users\Gregski\AppData\Local\Bookmap\Config
+20261211 08:13:53.181(UTC) INFO: [RemoteNotifications](AWT-EventQueue-1|43) Notification checker started
+20261211 08:13:53.253(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, width=1707, height=36
+20261211 08:13:53.253(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, reservedSpace=201
+20261211 08:13:53.254(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, tabsPanel preferredSize before=java.awt.Dimension[width=0,height=0]
+20261211 08:13:53.254(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, initial preferredSize=java.awt.Dimension[width=1506,height=0]
+20261211 08:13:53.268(UTC) INFO: (Generator events reader|193) Start reading catchup data for custom.velox.api.layer1.layers.Layer1ApiUserIndicatorsConverterLayer#velox.api.layer1.messages.Layer1ApiUserMessageAddStrategyUpdateGenerator
+20261211 08:13:53.271(UTC) INFO: (Generator events reader|193) Stop events flow. Creating CountDownLatch with 1, reason = generating for custom.velox.api.layer1.layers.Layer1ApiUserIndicatorsConverterLayer#velox.api.layer1.messages.Layer1ApiUserMessageAddStrategyUpdateGenerator
+20261211 08:13:53.272(UTC) INFO: (BlockingExecutor-1-thread-1|195) Data block: true
+20261211 08:13:53.273(UTC) INFO: (Generator events reader|193) CountDownLatch await ended, reason = generating for custom.velox.api.layer1.layers.Layer1ApiUserIndicatorsConverterLayer#velox.api.layer1.messages.Layer1ApiUserMessageAddStrategyUpdateGenerator
+20261211 08:13:53.350(UTC) INFO: (Thread[#185,Thread-22,6,main]{velox.updater.k.a(SourceFile:207)}|185) Update manager got version string: 0 0 0 0 0 0
+20261211 08:13:53.487(UTC) INFO: (AWT-EventQueue-1|43) InstrumentIsDemoTracker determined Rithmic demo = false
+20261211 08:13:53.488(UTC) INFO: (AWT-EventQueue-1|43) InstrumentIsDemoTracker determined Rithmic demo = false
+20261211 08:13:53.574(UTC) INFO: (Generator events reader|193) Catching up finished
+20261211 08:13:53.575(UTC) INFO: (Generator events reader|193) Catchup data firstEvent: null, lastEvent: null
+20261211 08:13:53.577(UTC) INFO: (Thread[#185,Thread-22,6,main]{velox.updater.k.a(SourceFile:207)}|185) Update manager got version string: 0 0 0 0 0 0
+20261211 08:13:53.579(UTC) INFO: (Generator events reader|193) Restoring previous tree state after reading catchup data
+20261211 08:13:53.581(UTC) INFO: (Generator events reader|193) Skipping generated events before Fri Dec 11 09:13:53 CET 2026(1796976833269495300) for custom.velox.api.layer1.layers.Layer1ApiUserIndicatorsConverterLayer#velox.api.layer1.messages.Layer1ApiUserMessageAddStrategyUpdateGenerator, catchup current time=1796976833269495300
+20261211 08:13:53.582(UTC) INFO: (Generator events reader|193) Resuming events flow, reason = generating for custom.velox.api.layer1.layers.Layer1ApiUserIndicatorsConverterLayer#velox.api.layer1.messages.Layer1ApiUserMessageAddStrategyUpdateGenerator
+20261211 08:13:53.582(UTC) INFO: (BlockingExecutor-1-thread-1|195) Data block: false
+20261211 08:13:53.730(UTC) INFO: (Thread[#185,Thread-22,6,main]{velox.updater.k.a(SourceFile:207)}|185) Nothing to update.
+20261211 08:13:56.549(UTC) INFO: [FW-RITHMIC](RithmicProvider-SINGLE_THREAD_EXECUTOR|200) Login: created native RithmicProvider
+20261211 08:13:56.550(UTC) INFO: [FW-RITHMIC](RithmicProvider-SINGLE_THREAD_EXECUTOR|200) System: Rithmic 01, Gateway: Chicago Area, Aggregated Quotes: false, Plugin mode: false
+20261211 08:13:56.810(UTC) INFO: [FW-RITHMIC](Thread-28|205) Accounts list received
+20261211 08:13:56.950(UTC) INFO: [FW-RITHMIC](Thread-28|205) Trade routes received
+20261211 08:13:57.093(UTC) INFO: (event-queue-1-thread-1|176) Multiplatform: onLoginSuccessful Rithmic
+20261211 08:13:57.111(UTC) INFO: (AWT-EventQueue-1|43) applyActiveWorkspaceInstruments: subscription Subscription{alias='YMZ6.CBOT@RITHMIC', symbol='YMZ6', exchange='CBOT', type='@RITHMIC', genericSymbol='null'}
+20261211 08:13:57.111(UTC) INFO: (AWT-EventQueue-1|43) skipping sub Subscription{alias='YMZ6.CBOT@RITHMIC', symbol='YMZ6', exchange='CBOT', type='@RITHMIC', genericSymbol='null'} because tab doesn't exist, tabs: []
+20261211 08:13:57.133(UTC) INFO: (AWT-EventQueue-1|43) Start workspace loading, requested=[Subscription{alias='YMZ6.CBOT@RITHMIC', symbol='YMZ6', exchange='CBOT', type='@RITHMIC', genericSymbol='null'}]
+20261211 08:13:57.139(UTC) INFO: (AWT-EventQueue-1|43) isWorkspaceLoadingInProgress=false
+20261211 08:13:57.139(UTC) INFO: (AWT-EventQueue-1|43) Finish opening workspace
+20261211 08:13:57.169(UTC) INFO: (event-queue-1-thread-1|176) Received TradingAccountsInfoMessage: TradingAccountsListMessage{alias=null, accountInfo={id=229208, summary=229208/(AMPClearing, AMP), shortName=null, providerProgrammaticName=RITHMIC, isPrimary=false, accountType=LIVE, isHidden=false}, isAdd=true}
+20261211 08:13:57.198(UTC) INFO: [FW-RITHMIC](AWT-EventQueue-1|43) Subscribing to YMZ6, CBOT, .
+20261211 08:13:57.209(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, width=1707, height=36
+20261211 08:13:57.210(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, reservedSpace=247
+20261211 08:13:57.210(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, tabsPanel preferredSize before=java.awt.Dimension[width=0,height=0]
+20261211 08:13:57.211(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, initial preferredSize=java.awt.Dimension[width=1460,height=0]
+20261211 08:13:57.518(UTC) INFO: (Thread-28|205) TradeValidator: instrument added, description=l0-provider-Rithmic, alias=YMZ6.CBOT
+20261211 08:13:57.519(UTC) INFO: (Thread-28|205) TradeValidator: trades queue not found creating new, description=l0-provider-Rithmic, alias=YMZ6.CBOT
+20261211 08:13:57.523(UTC) INFO: (Thread-28|205) onInstrumentAdded YMZ6.CBOT YMZ6.CBOT - Mini-sized Dow Futures ($5) YMZ6 CBOT null{InstrumentInfo [InstrumentCoreInfo [symbol=YMZ6, exchange=CBOT, type=null], pips=1.0, multiplier=5.0, fullName=YMZ6.CBOT - Mini-sized Dow Futures ($5), isFullDepth=true, sizeMultiplier=1.0, recordingTag=null, dataDelay=0, defaultLotSize=0]}
+20261211 08:13:57.690(UTC) INFO: [BMER-2237434](AWT-EventQueue-1|43) Adding instrument symbol=YMZ6.CBOT@RITHMIC, shouldAdd=true
+20261211 08:13:57.691(UTC) INFO: [BMER-2237434](AWT-EventQueue-1|43) Adding instrument symbol=YMZ6.CBOT@RITHMIC, contains=false
+20261211 08:13:57.768(UTC) INFO: (AWT-EventQueue-1|43) new BmRecorder
+20261211 08:13:57.774(UTC) INFO: (AWT-EventQueue-1|43) contractDetails YMZ6.CBOT@RITHMIC 1.0 5.0 
+20261211 08:13:57.776(UTC) INFO: (event-queue-1-thread-1|176) skip WORKSPACE tab switch YMZ6.CBOT@RITHMIC
+20261211 08:13:57.787(UTC) INFO: (AWT-EventQueue-1|43) Current tab: YMZ6.CBOT@RITHMIC, other windows: 0
+20261211 08:13:57.917(UTC) INFO: (Thread-28|205) Time freeze request received Layer1ApiTimeFreeze [maxFreezeTimeNs=15000000000, owner=class velox.api.layer1.providers.RithmicProvider, resumed=false, expirationTime=-1, hash=837183898]
+20261211 08:13:57.965(UTC) INFO: (pool-12-thread-1|141) Time freeze request deactivated Layer1ApiTimeFreeze [maxFreezeTimeNs=15000000000, owner=class velox.api.layer1.providers.RithmicProvider, resumed=true, expirationTime=1796976852918482100, hash=837183898]
+20261211 08:13:57.966(UTC) INFO: (pool-12-thread-1|141) That was the last one, resuming time
+20261211 08:13:57.970(UTC) INFO: (event-queue-1-thread-1|176) [YM Iceberg Lifecycle YMZ6.CBOT@RITHMIC] Enabled. Waiting for MBO snapshot and passive trade IDs. Blue labels count observed executions; hidden reserve is unknown. E/C endings are inferred from the observed sequence; U is an ambiguous removal.
+20261211 08:13:57.979(UTC) INFO: [Order Replay](event-queue-1-thread-1|176) Replayed 0 orders, alias = YMZ6.CBOT@RITHMIC, accountId = 229208
+20261211 08:13:57.983(UTC) INFO: (event-queue-1-thread-1|176) Received TradingAccountsInfoMessage: TradingAccountsListMessage{alias=YMZ6.CBOT@RITHMIC, accountInfo={id=229208, summary=229208/(AMPClearing, AMP), shortName=null, providerProgrammaticName=RITHMIC, isPrimary=false, accountType=LIVE, isHidden=false}, isAdd=true}
+20261211 08:13:57.986(UTC) INFO: (event-queue-1-thread-1|176) DepthConsolidateLayer start for YMZ6.CBOT@RITHMIC
+20261211 08:13:58.107(UTC) INFO: (AWT-EventQueue-1|43) Mouse listeners for drag and click handler init: true, true, true
+20261211 08:13:58.136(UTC) INFO: (AWT-EventQueue-1|43) Table construction complete YMZ6.CBOT@RITHMIC
+20261211 08:13:58.143(UTC) INFO: (AWT-EventQueue-1|43) Mouse listeners for drag and click handler init: false, true, false
+20261211 08:13:58.278(UTC) INFO: [CalloutManager](AWT-EventQueue-1|43) registered callout: HEATMAP, previously registered isNull: true
+20261211 08:13:58.279(UTC) INFO: [CalloutManager](AWT-EventQueue-1|43) registered callout: COLUMNS, previously registered isNull: true
+20261211 08:13:58.279(UTC) INFO: [CalloutManager](AWT-EventQueue-1|43) registered callout: VERTICAL_SCALING, previously registered isNull: true
+20261211 08:13:58.279(UTC) INFO: [CalloutManager](AWT-EventQueue-1|43) registered callout: VOLUME_DOTS, previously registered isNull: true
+20261211 08:13:58.280(UTC) INFO: [CalloutManager](AWT-EventQueue-1|43) registered callout: BBO_LINES, previously registered isNull: true
+20261211 08:13:58.303(UTC) INFO: [CalloutManager](AWT-EventQueue-1|43) registered callout: SUB_CHART_BUTTON, previously registered isNull: true
+20261211 08:13:58.787(UTC) INFO: [CalloutManager](AWT-EventQueue-1|43) registered callout: HEATMAP_SLIDER, previously registered isNull: true
+20261211 08:13:58.799(UTC) INFO: [CalloutManager](AWT-EventQueue-1|43) registered callout: STUDIES_BUTTON, previously registered isNull: true
+20261211 08:13:58.799(UTC) INFO: [CalloutManager](AWT-EventQueue-1|43) registered callout: TCP_BUTTON, previously registered isNull: true
+20261211 08:13:58.800(UTC) INFO: [CalloutManager](AWT-EventQueue-1|43) registered callout: ADDONS_BUTTON, previously registered isNull: true
+20261211 08:13:58.992(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, width=1707, height=36
+20261211 08:13:58.993(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, reservedSpace=247
+20261211 08:13:58.993(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, tabsPanel preferredSize before=java.awt.Dimension[width=215,height=36]
+20261211 08:13:58.994(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, initial preferredSize=java.awt.Dimension[width=1460,height=36]
+20261211 08:13:59.073(UTC) TRADING: (AWT-EventQueue-1|43) isTradingSupportedFromFeatures for YMZ6.CBOT@RITHMIC true
+20261211 08:13:59.074(UTC) TRADING: (AWT-EventQueue-1|43) isTradingSupportedFromLicense false
+20261211 08:13:59.101(UTC) WARN: (AWT-EventQueue-1|43) Provider type was not parsed: SOCIAL
+20261211 08:13:59.116(UTC) TRADING: (AWT-EventQueue-1|43) isTradingSupportedFromFeatures for YMZ6.CBOT@RITHMIC true
+20261211 08:13:59.117(UTC) TRADING: (AWT-EventQueue-1|43) isTradingSupportedFromLicense false
+20261211 08:13:59.218(UTC) INFO: (Generator events reader|225) Start reading catchup data for custom.com.gregory.bookmap.vwap.SessionVwap#YMZ6.CBOT@RITHMIC
+20261211 08:13:59.222(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, width=1707, height=36
+20261211 08:13:59.223(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, reservedSpace=247
+20261211 08:13:59.223(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, tabsPanel preferredSize before=java.awt.Dimension[width=215,height=36]
+20261211 08:13:59.224(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, initial preferredSize=java.awt.Dimension[width=1460,height=36]
+20261211 08:13:59.245(UTC) INFO: (Generator events reader|225) Stop events flow. Creating CountDownLatch with 1, reason = generating for custom.com.gregory.bookmap.vwap.SessionVwap#YMZ6.CBOT@RITHMIC
+20261211 08:13:59.246(UTC) INFO: (BlockingExecutor-1-thread-1|195) Data block: true
+20261211 08:13:59.246(UTC) INFO: (Generator events reader|225) CountDownLatch await ended, reason = generating for custom.com.gregory.bookmap.vwap.SessionVwap#YMZ6.CBOT@RITHMIC
+20261211 08:13:59.260(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, width=1707, height=36
+20261211 08:13:59.261(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, reservedSpace=247
+20261211 08:13:59.261(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, tabsPanel preferredSize before=java.awt.Dimension[width=215,height=36]
+20261211 08:13:59.261(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, initial preferredSize=java.awt.Dimension[width=1460,height=36]
+20261211 08:13:59.276(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, width=1707, height=36
+20261211 08:13:59.277(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, reservedSpace=247
+20261211 08:13:59.278(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, tabsPanel preferredSize before=java.awt.Dimension[width=215,height=36]
+20261211 08:13:59.278(UTC) INFO: (AWT-EventQueue-1|43) [BMER-3030764] TabsPanelBase.doLayout, class=BD, initial preferredSize=java.awt.Dimension[width=1460,height=36]
+20261211 08:13:59.280(UTC) INFO: (AWT-EventQueue-1|43) Changing font size 15 lk
+20261211 08:13:59.493(UTC) WARN: (AWT-EventQueue-1|43) OnlineCalculatorsManager null when destroyCustomIndicatorsModel
+20261211 08:13:59.548(UTC) INFO: (Generator events reader|225) Catching up finished
+20261211 08:13:59.549(UTC) INFO: (Generator events reader|225) Catchup data firstEvent: velox.api.layer1.datastructure.events.TradingAccountInfoAddEvent@74e7f250, lastEvent: t: 1796976839225342800
+20261211 08:13:59.550(UTC) INFO: (Generator events reader|225) Restoring previous tree state after reading catchup data
+20261211 08:13:59.551(UTC) INFO: (Generator events reader|225) Skipping generated events before Fri Dec 11 09:13:59 CET 2026(1796976839219364900) for custom.com.gregory.bookmap.vwap.SessionVwap#YMZ6.CBOT@RITHMIC, catchup current time=1796976839219364900
+20261211 08:13:59.552(UTC) INFO: (Generator events reader|225) Resuming events flow, reason = generating for custom.com.gregory.bookmap.vwap.SessionVwap#YMZ6.CBOT@RITHMIC
+20261211 08:13:59.553(UTC) INFO: (BlockingExecutor-1-thread-1|195) Data block: false
+20261211 08:14:00.002(UTC) INFO: (event-queue-1-thread-1|176) YMZ6.CBOT@RITHMIC: DepthConsolidateLayer push plannedTime: 20261211 08:14:00.000-0, currentTime: 20261211 08:14:00.000-0
+20261211 08:14:00.021(UTC) INFO: (event-queue-1-thread-1|176) Compression algo: b[isQuantum=false]
+20261211 08:14:00.022(UTC) INFO: (event-queue-1-thread-1|176) Recorder stream and metadata closed
+20261211 08:14:00.028(UTC) INFO: (event-queue-1-thread-1|176) Recording data invalidate
+20261211 08:14:00.126(UTC) INFO: (event-queue-1-thread-1|176) YMZ6.CBOT@RITHMIC : onLiveDepthPush at 20261211 08:14:00.000
+20261211 08:14:00.130(UTC) INFO: (HistoryImporter-1-thread-1|211) YMZ6.CBOT@RITHMIC : Loading historical data, import intervals
+	 Server: 20261211 07:14:00.000 -> 20261211 08:14:00.000 length 3600000000000
+	 Local: 20261210 08:14:00.000 -> 20261211 08:14:00.000 length 86400000000000
+	 demo = false
+20261211 08:14:00.136(UTC) INFO: (HistoryImporter-1-thread-1|211) Going to import the following range from DxFeed for YMZ6: 2026-12-11T07:14:00Z - 2026-12-11T08:14:00Z
+20261211 08:14:00.136(UTC) INFO: (HistoryImporter-1-thread-1|211) YMZ6 : Importing historical data from DxFeed in 20261211 07:14:00.000 -> 20261211 08:14:00.000
+20261211 08:14:00.137(UTC) INFO: (HistoryImporter-1-thread-1|211) DxFeed symbol /YMZ26:XCBT
+20261211 08:14:00.138(UTC) INFO: [FW-DX](HistoryImporter-1-thread-1|211) DxFeed historical data download timeout is 3 minutes
+20261211 08:14:00.140(UTC) INFO: [FW-DX](pool-28-thread-1|282) DxFeed depth download started for /YMZ26:XCBT
+20261211 08:14:00.141(UTC) INFO: [FW-DX](pool-28-thread-1|282) Return PROD_RT_AUTO address for AUTO locations
+20261211 08:14:00.143(UTC) INFO: [FW-DX](pool-28-thread-1|282) /YMZ26:XCBT historical data pieces = 1
+20261211 08:14:00.144(UTC) INFO: [FW-DX](pool-28-thread-1|282) /YMZ26:XCBT historical data request from - till = 1796973239999 - 1796976839999
+20261211 08:14:00.149(UTC) INFO: [FW-DX](pool-8-thread-3|285) Establishing new connection to bookmap-auther-realtime.dxfeed.com:7300/["cme_orcs","cbot_orcs","nymex_orcs","comex_orcs","ice_orcs"]
+20261211 08:14:00.149(UTC) INFO: [FW-DX](pool-8-thread-3|285) generateToken ["cme_orcs","cbot_orcs","nymex_orcs","comex_orcs","ice_orcs"]
+20261211 08:14:00.150(UTC) INFO: [FW-DX](pool-29-thread-1|286) DxFeed trades download started for /YMZ26:XCBT granularity(sec):10 interval:1796973239999 1796976839999
+20261211 08:14:02.715(UTC) INFO: (Generator events reader|297) Start reading catchup data for custom.com.example.iceberg.bookmap.YmIcebergLifecycle#YMZ6.CBOT@RITHMIC
+20261211 08:14:02.755(UTC) INFO: (Generator events reader|297) Stop events flow. Creating CountDownLatch with 1, reason = generating for custom.com.example.iceberg.bookmap.YmIcebergLifecycle#YMZ6.CBOT@RITHMIC
+20261211 08:14:02.756(UTC) INFO: (BlockingExecutor-1-thread-1|195) Data block: true
+20261211 08:14:02.757(UTC) INFO: (Generator events reader|297) CountDownLatch await ended, reason = generating for custom.com.example.iceberg.bookmap.YmIcebergLifecycle#YMZ6.CBOT@RITHMIC
+20261211 08:14:02.762(UTC) INFO: (Generator events processing|298) [YM Iceberg Lifecycle YMZ6.CBOT@RITHMIC] MBO and passive trade IDs observed. Lifecycle view is running. Data availability is not a validation of exact detection parity.
+20261211 08:14:02.880(UTC) INFO: [FW-DX](pool-8-thread-3|285) Using auth scheme 'entitle' with token: Ym9va21hcCxub25wcm8sLDE3OTc1ODE2NDEsMTc5Njk3Njg0MSxib29rbWFwVTE0MjQwODEsY21lX29yY3M7Y2JvdF9vcmNzO255bWV4X29yY3M7Y29tZXhfb3JjcztpY2Vfb3Jjcw.usB0mfI8Zw05AxhCB9RuMTfIflQTDFvv9nFrljrujyM
+20261211 08:14:02.889(UTC) INFO: [FW-DX](pool-8-thread-3|285) Started fetching candles for /YMZ26:XCBT{=d,gr=10s} GLBX 1796973239999 1796976839999
+20261211 08:14:03.059(UTC) INFO: (Generator events reader|297) Catching up finished
+20261211 08:14:03.060(UTC) INFO: (Generator events reader|297) Catchup data firstEvent: velox.api.layer1.datastructure.events.TradingAccountInfoAddEvent@74871af1, lastEvent: t: 1796976842673699000
+20261211 08:14:03.061(UTC) INFO: (Generator events reader|297) Restoring previous tree state after reading catchup data
+20261211 08:14:03.062(UTC) INFO: (Generator events reader|297) Skipping generated events before Fri Dec 11 09:14:02 CET 2026(1796976842716042200) for custom.com.example.iceberg.bookmap.YmIcebergLifecycle#YMZ6.CBOT@RITHMIC, catchup current time=1796976842716042200
+20261211 08:14:03.062(UTC) INFO: (Generator events reader|297) Resuming events flow, reason = generating for custom.com.example.iceberg.bookmap.YmIcebergLifecycle#YMZ6.CBOT@RITHMIC
+20261211 08:14:03.062(UTC) INFO: (BlockingExecutor-1-thread-1|195) Data block: false
+20261211 08:14:03.502(UTC) INFO: [FW-DX](pool-8-thread-2|284) Downloaded [952] trade candles 1796973239999 - 1796976839999 took 3s , processing...
+20261211 08:14:03.747(UTC) INFO: [FW-DX](pool-8-thread-3|285) Done fetching candles for /YMZ26:XCBT{=d,gr=10s} GLBX 1796973239999 1796976839999, download time (sec): 0
+20261211 08:14:03.749(UTC) INFO: [FW-DX](pool-8-thread-3|285) Shutting down connection to bookmap-auther-realtime.dxfeed.com:7300/["cme_orcs","cbot_orcs","nymex_orcs","comex_orcs","ice_orcs"]
+20261211 08:14:03.755(UTC) INFO: [FW-DX](pool-8-thread-1|283) Downloaded [34038] depth candles 1796973239999 - 1796976839999 took 3s , processing...
+20261211 08:14:03.839(UTC) INFO: [FW-DX](pool-28-thread-1|282) DxFeed depth download finished for /YMZ26:XCBT(34659), adding quotes if any
+20261211 08:14:03.842(UTC) INFO: [FW-DX](pool-28-thread-1|282) DxFeed trades download finished for /YMZ26:XCBT(36563)
+20261211 08:14:03.842(UTC) INFO: [FW-DX](pool-28-thread-1|282) Adding quotes for /YMZ26:XCBT(total: 36563), finished
+20261211 08:14:03.861(UTC) INFO: (HistoryImporter-1-thread-1|211) InstrumentIsDemoTracker determined Rithmic demo = false
+20261211 08:14:03.865(UTC) INFO: (HistoryImporter-1-thread-1|211) Compression algo: b[isQuantum=false]
+20261211 08:14:03.866(UTC) INFO: (HistoryImporter-1-thread-1|211) Recorder stream and metadata closed
+20261211 08:14:03.869(UTC) INFO: (HistoryImporter-1-thread-1|211) Recording data invalidate
+20261211 08:14:03.987(UTC) INFO: (HistoryImporter-1-thread-1|211) Recorder output stream closed
+20261211 08:14:03.988(UTC) INFO: (HistoryImporter-1-thread-1|211) Recorder feed metadata closed
+20261211 08:14:03.988(UTC) INFO: (HistoryImporter-1-thread-1|211) Recorder stream and metadata closed
+20261211 08:14:03.989(UTC) INFO: (HistoryImporter-1-thread-1|211) Recorder closed
+20261211 08:14:03.992(UTC) INFO: (HistoryImporter-1-thread-1|211) YMZ6 : DxFeed import complete
+20261211 08:14:03.995(UTC) WARN: (HistoryImporter-1-thread-1|211) DxFeed Schedule == null for YMZ6.CBOT@RITHMIC
+20261211 08:14:04.001(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796917329001000000
+20261211 08:14:04.002(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:04.008(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796917329001000000
+20261211 08:14:04.008(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:04.027(UTC) INFO: (HistoryImporter-1-thread-1|211) Created [velox.bookmap.iW@e6c90c0]: Reader module @1796913730000000000 [ver_4%0000YMZ6%0000CBOT%0000@RITHMIC%0000false%00001.0%00001.0%00001796913730000000000%00001796917330000000000%000010%0000W%00000.bml]
+20261211 08:14:04.112(UTC) INFO: (HistoryImporter-1-thread-1|211) Reader Module: end of file reached
+20261211 08:14:04.114(UTC) WARN: (HistoryImporter-1-thread-1|211) DxFeed Schedule == null for YMZ6.CBOT@RITHMIC
+20261211 08:14:04.116(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796917423689824100
+20261211 08:14:04.116(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:04.117(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796917423689824100
+20261211 08:14:04.117(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:04.121(UTC) INFO: (HistoryImporter-1-thread-1|211) Created [velox.bookmap.iW@4fb915c2]: Reader module @1796917330000000000 [ver_4%0000YMZ6%0000CBOT%0000@RITHMIC%0000false%00001.0%00001.0%00001796917330000000000%00001796917423726278300%00000%0000W%00000.bml]
+20261211 08:14:04.134(UTC) INFO: (HistoryImporter-1-thread-1|211) Reader Module: end of file reached
+20261211 08:14:04.134(UTC) INFO: (HistoryImporter-1-thread-1|211) YMZ6.CBOT@RITHMIC : Importing historical data between 20261210 14:42:10.000 -> 20261210 15:42:10.000 . Active recordings: 1
+20261211 08:14:04.321(UTC) WARN: (HistoryImporter-1-thread-1|211) DxFeed Schedule == null for YMZ6.CBOT@RITHMIC
+20261211 08:14:04.323(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796917426001000000
+20261211 08:14:04.324(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:04.324(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796917426001000000
+20261211 08:14:04.325(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:04.327(UTC) INFO: (HistoryImporter-1-thread-1|211) Created [velox.bookmap.iW@54bff4f0]: Reader module @1796917423726278300 [ver_4%0000YMZ6%0000CBOT%0000@RITHMIC%0000false%00001.0%00001.0%00001796917423726278300%00001796917427000000000%000010%0000W%00000.bml]
+20261211 08:14:04.328(UTC) INFO: (HistoryImporter-1-thread-1|211) Reader Module: end of file reached
+20261211 08:14:04.329(UTC) INFO: (HistoryImporter-1-thread-1|211) YMZ6.CBOT@RITHMIC : Importing historical data between 20261210 15:42:10.000 -> 20261210 15:43:43.726 . Active recordings: 1
+20261211 08:14:04.335(UTC) INFO: (HistoryImporter-1-thread-1|211) Ignoring publishPoint=1796917329999999999, as it is the same as the last one
+20261211 08:14:04.351(UTC) INFO: (texture-stats-logger|108) Texture allocations count reached 10 (currently 22)
+20261211 08:14:04.352(UTC) INFO: (texture-stats-logger|108) Texture allocations count reached 20 (currently 22)
+20261211 08:14:04.387(UTC) WARN: (HistoryImporter-1-thread-1|211) DxFeed Schedule == null for YMZ6.CBOT@RITHMIC
+20261211 08:14:04.389(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796918450564022800
+20261211 08:14:04.389(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:04.390(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796918450564022800
+20261211 08:14:04.390(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:04.394(UTC) INFO: (HistoryImporter-1-thread-1|211) Created [velox.bookmap.iW@372c67d1]: Reader module @1796917427000000000 [ver_4%0000YMZ6%0000CBOT%0000@RITHMIC%0000false%00001.0%00001.0%00001796917427000000000%00001796918450575993100%00000%0000W%00000.bml]
+20261211 08:14:04.526(UTC) INFO: (HistoryImporter-1-thread-1|211) Reader Module: end of file reached
+20261211 08:14:04.527(UTC) INFO: (HistoryImporter-1-thread-1|211) YMZ6.CBOT@RITHMIC : Importing historical data between 20261210 15:43:43.726 -> 20261210 15:43:47.000 . Active recordings: 1
+20261211 08:14:04.528(UTC) INFO: (HistoryImporter-1-thread-1|211) Ignoring publishPoint=1796917423726278299, as it is the same as the last one
+20261211 08:14:04.530(UTC) WARN: (HistoryImporter-1-thread-1|211) DxFeed Schedule == null for YMZ6.CBOT@RITHMIC
+20261211 08:14:04.532(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796918467001000000
+20261211 08:14:04.532(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:04.533(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796918467001000000
+20261211 08:14:04.533(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:04.534(UTC) INFO: (HistoryImporter-1-thread-1|211) Created [velox.bookmap.iW@2dbcf564]: Reader module @1796918450575993100 [ver_4%0000YMZ6%0000CBOT%0000@RITHMIC%0000false%00001.0%00001.0%00001796918450575993100%00001796918469000000000%000010%0000W%00000.bml]
+20261211 08:14:04.535(UTC) INFO: (HistoryImporter-1-thread-1|211) Reader Module: end of file reached
+20261211 08:14:04.536(UTC) INFO: (HistoryImporter-1-thread-1|211) YMZ6.CBOT@RITHMIC : Importing historical data between 20261210 15:43:47.000 -> 20261210 16:00:50.575 . Active recordings: 1
+20261211 08:14:04.589(UTC) INFO: (HistoryImporter-1-thread-1|211) Ignoring publishPoint=1796917426999999999, as it is the same as the last one
+20261211 08:14:05.113(UTC) WARN: (HistoryImporter-1-thread-1|211) DxFeed Schedule == null for YMZ6.CBOT@RITHMIC
+20261211 08:14:05.115(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796918497245771500
+20261211 08:14:05.116(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:05.117(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796918497245771500
+20261211 08:14:05.117(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:05.120(UTC) INFO: (HistoryImporter-1-thread-1|211) Created [velox.bookmap.iW@35cbd151]: Reader module @1796918469000000000 [ver_4%0000YMZ6%0000CBOT%0000@RITHMIC%0000false%00001.0%00001.0%00001796918469000000000%00001796918497249902100%00000%0000W%00000.bml]
+20261211 08:14:05.123(UTC) INFO: (HistoryImporter-1-thread-1|211) Reader Module: end of file reached
+20261211 08:14:05.124(UTC) INFO: (HistoryImporter-1-thread-1|211) YMZ6.CBOT@RITHMIC : Importing historical data between 20261210 16:00:50.575 -> 20261210 16:01:09.000 . Active recordings: 1
+20261211 08:14:05.126(UTC) INFO: (HistoryImporter-1-thread-1|211) Ignoring publishPoint=1796918450575993099, as it is the same as the last one
+20261211 08:14:05.128(UTC) WARN: (HistoryImporter-1-thread-1|211) DxFeed Schedule == null for YMZ6.CBOT@RITHMIC
+20261211 08:14:05.130(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796927105001000000
+20261211 08:14:05.131(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:05.131(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796927105001000000
+20261211 08:14:05.131(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:05.134(UTC) INFO: (HistoryImporter-1-thread-1|211) Created [velox.bookmap.iW@52a4b07]: Reader module @1796923506000000000 [ver_4%0000YMZ6%0000CBOT%0000@RITHMIC%0000false%00001.0%00001.0%00001796923506000000000%00001796927106000000000%000010%0000W%00000.bml]
+20261211 08:14:05.156(UTC) INFO: (HistoryImporter-1-thread-1|211) Reader Module: end of file reached
+20261211 08:14:05.156(UTC) INFO: (HistoryImporter-1-thread-1|211) YMZ6.CBOT@RITHMIC : Importing historical data between 20261210 16:01:09.000 -> 20261210 17:25:06.000 . Active recordings: 1
+20261211 08:14:05.158(UTC) INFO: (HistoryImporter-1-thread-1|211) Ignoring publishPoint=1796918468999999999, as it is the same as the last one
+20261211 08:14:05.166(UTC) WARN: (HistoryImporter-1-thread-1|211) DxFeed Schedule == null for YMZ6.CBOT@RITHMIC
+20261211 08:14:05.166(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796929507201680400
+20261211 08:14:05.167(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:05.167(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796929507201680400
+20261211 08:14:05.167(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:05.168(UTC) INFO: (HistoryImporter-1-thread-1|211) Created [velox.bookmap.iW@66870d91]: Reader module @1796927106000000000 [ver_4%0000YMZ6%0000CBOT%0000@RITHMIC%0000false%00001.0%00001.0%00001796927106000000000%00001796929507231306200%00000%0000W%00000.bml]
+20261211 08:14:05.256(UTC) INFO: (HistoryImporter-1-thread-1|211) Reader Module: end of file reached
+20261211 08:14:05.256(UTC) INFO: (HistoryImporter-1-thread-1|211) YMZ6.CBOT@RITHMIC : Importing historical data between 20261210 17:25:06.000 -> 20261210 18:25:06.000 . Active recordings: 1
+20261211 08:14:05.282(UTC) WARN: (HistoryImporter-1-thread-1|211) DxFeed Schedule == null for YMZ6.CBOT@RITHMIC
+20261211 08:14:05.283(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796929539001000000
+20261211 08:14:05.283(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:05.284(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796929539001000000
+20261211 08:14:05.284(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:05.285(UTC) INFO: (HistoryImporter-1-thread-1|211) Created [velox.bookmap.iW@4224278d]: Reader module @1796929507231306200 [ver_4%0000YMZ6%0000CBOT%0000@RITHMIC%0000false%00001.0%00001.0%00001796929507231306200%00001796929542000000000%000010%0000W%00000.bml]
+20261211 08:14:05.285(UTC) INFO: (HistoryImporter-1-thread-1|211) Reader Module: end of file reached
+20261211 08:14:05.285(UTC) INFO: (HistoryImporter-1-thread-1|211) YMZ6.CBOT@RITHMIC : Importing historical data between 20261210 18:25:06.000 -> 20261210 19:05:07.231 . Active recordings: 1
+20261211 08:14:05.312(UTC) INFO: (HistoryImporter-1-thread-1|211) Ignoring publishPoint=1796927105999999999, as it is the same as the last one
+20261211 08:14:05.548(UTC) WARN: (HistoryImporter-1-thread-1|211) DxFeed Schedule == null for YMZ6.CBOT@RITHMIC
+20261211 08:14:05.549(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796932034406459600
+20261211 08:14:05.549(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:05.550(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796932034406459600
+20261211 08:14:05.550(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:05.551(UTC) INFO: (HistoryImporter-1-thread-1|211) Created [velox.bookmap.iW@79f83d6c]: Reader module @1796929542000000000 [ver_4%0000YMZ6%0000CBOT%0000@RITHMIC%0000false%00001.0%00001.0%00001796929542000000000%00001796932034645110700%00000%0000W%00000.bml]
+20261211 08:14:05.624(UTC) INFO: (HistoryImporter-1-thread-1|211) Reader Module: end of file reached
+20261211 08:14:05.624(UTC) INFO: (HistoryImporter-1-thread-1|211) YMZ6.CBOT@RITHMIC : Importing historical data between 20261210 19:05:07.231 -> 20261210 19:05:42.000 . Active recordings: 1
+20261211 08:14:05.625(UTC) INFO: (HistoryImporter-1-thread-1|211) Ignoring publishPoint=1796929507231306199, as it is the same as the last one
+20261211 08:14:05.626(UTC) WARN: (HistoryImporter-1-thread-1|211) DxFeed Schedule == null for YMZ6.CBOT@RITHMIC
+20261211 08:14:05.626(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796932306001000000
+20261211 08:14:05.626(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:05.627(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796932306001000000
+20261211 08:14:05.627(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:05.628(UTC) INFO: (HistoryImporter-1-thread-1|211) Created [velox.bookmap.iW@63c268c]: Reader module @1796932034645110700 [ver_4%0000YMZ6%0000CBOT%0000@RITHMIC%0000false%00001.0%00001.0%00001796932034645110700%00001796932307000000000%000010%0000W%00000.bml]
+20261211 08:14:05.629(UTC) INFO: (HistoryImporter-1-thread-1|211) Reader Module: end of file reached
+20261211 08:14:05.629(UTC) INFO: (HistoryImporter-1-thread-1|211) YMZ6.CBOT@RITHMIC : Importing historical data between 20261210 19:05:42.000 -> 20261210 19:47:14.645 . Active recordings: 1
+20261211 08:14:05.656(UTC) INFO: (HistoryImporter-1-thread-1|211) Ignoring publishPoint=1796929541999999999, as it is the same as the last one
+20261211 08:14:05.924(UTC) WARN: (HistoryImporter-1-thread-1|211) DxFeed Schedule == null for YMZ6.CBOT@RITHMIC
+20261211 08:14:05.925(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796932472013822200
+20261211 08:14:05.925(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:05.925(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796932472013822200
+20261211 08:14:05.926(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:05.927(UTC) INFO: (HistoryImporter-1-thread-1|211) Created [velox.bookmap.iW@73abcf54]: Reader module @1796932307000000000 [ver_4%0000YMZ6%0000CBOT%0000@RITHMIC%0000false%00001.0%00001.0%00001796932307000000000%00001796932472159034200%00000%0000W%00000.bml]
+20261211 08:14:05.930(UTC) INFO: (HistoryImporter-1-thread-1|211) Reader Module: end of file reached
+20261211 08:14:05.930(UTC) INFO: (HistoryImporter-1-thread-1|211) YMZ6.CBOT@RITHMIC : Importing historical data between 20261210 19:47:14.645 -> 20261210 19:51:47.000 . Active recordings: 1
+20261211 08:14:05.931(UTC) INFO: (HistoryImporter-1-thread-1|211) Ignoring publishPoint=1796932034645110699, as it is the same as the last one
+20261211 08:14:05.933(UTC) WARN: (HistoryImporter-1-thread-1|211) DxFeed Schedule == null for YMZ6.CBOT@RITHMIC
+20261211 08:14:05.933(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796957379001000000
+20261211 08:14:05.933(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:05.934(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796957379001000000
+20261211 08:14:05.934(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:05.935(UTC) INFO: (HistoryImporter-1-thread-1|211) Created [velox.bookmap.iW@4ab26f6b]: Reader module @1796953780000000000 [ver_4%0000YMZ6%0000CBOT%0000@RITHMIC%0000false%00001.0%00001.0%00001796953780000000000%00001796957380000000000%000010%0000W%00000.bml]
+20261211 08:14:05.939(UTC) INFO: (HistoryImporter-1-thread-1|211) Reader Module: end of file reached
+20261211 08:14:05.939(UTC) INFO: (HistoryImporter-1-thread-1|211) YMZ6.CBOT@RITHMIC : Importing historical data between 20261210 19:51:47.000 -> 20261211 01:49:40.000 . Active recordings: 1
+20261211 08:14:05.940(UTC) INFO: (HistoryImporter-1-thread-1|211) Ignoring publishPoint=1796932306999999999, as it is the same as the last one
+20261211 08:14:05.953(UTC) WARN: (HistoryImporter-1-thread-1|211) DxFeed Schedule == null for YMZ6.CBOT@RITHMIC
+20261211 08:14:05.954(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796957705356291800
+20261211 08:14:05.954(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:05.954(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796957705356291800
+20261211 08:14:05.955(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:05.956(UTC) INFO: (HistoryImporter-1-thread-1|211) Created [velox.bookmap.iW@28c13894]: Reader module @1796957380000000000 [ver_4%0000YMZ6%0000CBOT%0000@RITHMIC%0000false%00001.0%00001.0%00001796957380000000000%00001796957706018324300%00000%0000W%00000.bml]
+20261211 08:14:05.956(UTC) INFO: (HistoryImporter-1-thread-1|211) Reader Module: end of file reached
+20261211 08:14:05.957(UTC) INFO: (HistoryImporter-1-thread-1|211) YMZ6.CBOT@RITHMIC : Importing historical data between 20261211 01:49:40.000 -> 20261211 02:49:40.000 . Active recordings: 1
+20261211 08:14:05.970(UTC) WARN: (HistoryImporter-1-thread-1|211) DxFeed Schedule == null for YMZ6.CBOT@RITHMIC
+20261211 08:14:05.971(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796959090001000000
+20261211 08:14:05.971(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:05.972(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796959090001000000
+20261211 08:14:05.972(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:05.973(UTC) INFO: (HistoryImporter-1-thread-1|211) Created [velox.bookmap.iW@35e8d7a1]: Reader module @1796957706018324300 [ver_4%0000YMZ6%0000CBOT%0000@RITHMIC%0000false%00001.0%00001.0%00001796957706018324300%00001796959093000000000%000010%0000W%00000.bml]
+20261211 08:14:05.974(UTC) INFO: (HistoryImporter-1-thread-1|211) Reader Module: end of file reached
+20261211 08:14:05.974(UTC) INFO: (HistoryImporter-1-thread-1|211) YMZ6.CBOT@RITHMIC : Importing historical data between 20261211 02:49:40.000 -> 20261211 02:55:06.018 . Active recordings: 1
+20261211 08:14:05.975(UTC) INFO: (HistoryImporter-1-thread-1|211) Ignoring publishPoint=1796957379999999999, as it is the same as the last one
+20261211 08:14:05.981(UTC) WARN: (HistoryImporter-1-thread-1|211) DxFeed Schedule == null for YMZ6.CBOT@RITHMIC
+20261211 08:14:05.981(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796959849137152800
+20261211 08:14:05.981(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:05.982(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796959849137152800
+20261211 08:14:05.982(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:05.983(UTC) INFO: (HistoryImporter-1-thread-1|211) Created [velox.bookmap.iW@7d289c5f]: Reader module @1796959093000000000 [ver_4%0000YMZ6%0000CBOT%0000@RITHMIC%0000false%00001.0%00001.0%00001796959093000000000%00001796959849403753300%00000%0000W%00000.bml]
+20261211 08:14:05.987(UTC) INFO: (HistoryImporter-1-thread-1|211) Reader Module: end of file reached
+20261211 08:14:05.987(UTC) INFO: (HistoryImporter-1-thread-1|211) YMZ6.CBOT@RITHMIC : Importing historical data between 20261211 02:55:06.018 -> 20261211 03:18:13.000 . Active recordings: 1
+20261211 08:14:05.988(UTC) INFO: (HistoryImporter-1-thread-1|211) Ignoring publishPoint=1796957706018324299, as it is the same as the last one
+20261211 08:14:05.993(UTC) WARN: (HistoryImporter-1-thread-1|211) DxFeed Schedule == null for YMZ6.CBOT@RITHMIC
+20261211 08:14:05.993(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796976839001000000
+20261211 08:14:05.993(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:05.993(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: Last update @: 1796976839001000000
+20261211 08:14:05.994(UTC) INFO: (HistoryImporter-1-thread-1|211) Read metadata entry for feed file: velox.bookmap.Fu@4f1058e1
+20261211 08:14:05.995(UTC) INFO: (HistoryImporter-1-thread-1|211) Created [velox.bookmap.iW@23786cc9]: Reader module @1796973240000000000 [ver_4%0000YMZ6%0000CBOT%0000@RITHMIC%0000false%00001.0%00001.0%00001796973240000000000%00001796976840000000000%000010%0000W%00000.bml]
+20261211 08:14:05.999(UTC) INFO: (HistoryImporter-1-thread-1|211) Reader Module: end of file reached
+20261211 08:14:06.000(UTC) INFO: (HistoryImporter-1-thread-1|211) YMZ6.CBOT@RITHMIC : Importing historical data between 20261211 03:18:13.000 -> 20261211 07:14:00.000 . Active recordings: 1
+20261211 08:14:06.002(UTC) INFO: (HistoryImporter-1-thread-1|211) Ignoring publishPoint=1796959092999999999, as it is the same as the last one
+20261211 08:14:06.022(UTC) INFO: (HistoryImporter-1-thread-1|211) YMZ6.CBOT@RITHMIC : Importing historical data (active recordings) from 20261211 07:14:00.000 to 20261211 08:14:00.000. Active recordings: 1
+20261211 08:14:07.313(UTC) INFO: (AWT-EventQueue-1|43) Path to cursor: C:\Windows\cursors\aero_arrow.cur
+20261211 08:14:07.325(UTC) INFO: (AWT-EventQueue-1|43) Cursor multiplier value not found in the registry, falling back to multiplier = 1
+20261211 08:14:07.325(UTC) INFO: (AWT-EventQueue-1|43) Cursor size multiplier=1, cursor base size=32
+20261211 08:14:08.242(UTC) INFO: (HistAggr-YMZ6.CBOT@RITHMIC-0|314) Queuing historical data addition for YMZ6.CBOT@RITHMIC: start (11711), dataIsComplete: false
+20261211 08:14:08.243(UTC) INFO: (HistAggr-YMZ6.CBOT@RITHMIC-0|314) Queuing historical data addition for YMZ6.CBOT@RITHMIC: start (1402358), dataIsComplete: true
+20261211 08:14:08.243(UTC) INFO: (velox.api.layer1.layers.aJ-1-thread-1|321) Adding historical data for YMZ6.CBOT@RITHMIC: start (11711), dataIsComplete: false
+20261211 08:14:08.466(UTC) INFO: (velox.api.layer1.layers.aJ-1-thread-1|321) Stop events flow. Creating CountDownLatch with 1, reason = historical data YMZ6.CBOT@RITHMIC
+20261211 08:14:08.467(UTC) INFO: (BlockingExecutor-1-thread-1|195) Data block: true
+20261211 08:14:08.467(UTC) INFO: (velox.api.layer1.layers.aJ-1-thread-1|321) CountDownLatch await ended, reason = historical data YMZ6.CBOT@RITHMIC
+20261211 08:14:09.187(UTC) INFO: (velox.api.layer1.layers.aJ-1-thread-1|321) Finish reading historical events
+20261211 08:14:09.188(UTC) INFO: (velox.api.layer1.layers.aJ-1-thread-1|321) Applying candlesticks generator state for alias YMZ6.CBOT@RITHMIC
+20261211 08:14:09.189(UTC) INFO: (velox.api.layer1.layers.aJ-1-thread-1|321) Resuming events flow, reason = historical data YMZ6.CBOT@RITHMIC
+20261211 08:14:09.189(UTC) INFO: (BlockingExecutor-1-thread-1|195) Data block: false
+20261211 08:14:09.189(UTC) INFO: (velox.api.layer1.layers.aJ-1-thread-1|321) Adding historical data for YMZ6.CBOT@RITHMIC: finish, dataIsComplete: false, imported: true
+20261211 08:14:09.191(UTC) INFO: (velox.api.layer1.layers.aJ-1-thread-1|321) Adding historical data for YMZ6.CBOT@RITHMIC: start (1402358), dataIsComplete: true
+20261211 08:14:14.235(UTC) INFO: (StatisticsInserter|81) StatisticCollector increaseStep before send = f[duration=PT1M, source=LOCAL]
+20261211 08:14:14.351(UTC) INFO: (texture-stats-logger|108) Texture updates count reached 10 (currently 16)
+20261211 08:14:14.397(UTC) INFO: (StatisticsInserter|81) StatisticCollector increaseStep after send = f[duration=PT1M, source=LOCAL]
+20261211 08:14:15.785(UTC) INFO: (velox.api.layer1.layers.aJ-1-thread-1|321) Stop events flow. Creating CountDownLatch with 1, reason = historical data YMZ6.CBOT@RITHMIC
+20261211 08:14:15.786(UTC) INFO: (BlockingExecutor-1-thread-1|195) Data block: true
+20261211 08:14:15.786(UTC) INFO: (velox.api.layer1.layers.aJ-1-thread-1|321) CountDownLatch await ended, reason = historical data YMZ6.CBOT@RITHMIC
+20261211 08:14:16.087(UTC) INFO: (velox.api.layer1.layers.aJ-1-thread-1|321) Finish reading historical events
+20261211 08:14:16.088(UTC) INFO: (velox.api.layer1.layers.aJ-1-thread-1|321) Applying candlesticks generator state for alias YMZ6.CBOT@RITHMIC
+20261211 08:14:16.088(UTC) INFO: (velox.api.layer1.layers.aJ-1-thread-1|321) Resuming events flow, reason = historical data YMZ6.CBOT@RITHMIC
+20261211 08:14:16.088(UTC) INFO: (BlockingExecutor-1-thread-1|195) Data block: false
+20261211 08:14:16.088(UTC) INFO: (velox.api.layer1.layers.aJ-1-thread-1|321) Adding historical data for YMZ6.CBOT@RITHMIC: finish, dataIsComplete: true, imported: true
+20261211 08:14:50.489(UTC) INFO: (AWT-EventQueue-1|43) Registering window hook for (34040,23936)
+20261211 08:15:04.353(UTC) INFO: (texture-stats-logger|108) Texture allocations count reached 40 (currently 108)
+20261211 08:15:04.354(UTC) INFO: (texture-stats-logger|108) Texture allocations count reached 80 (currently 108)
+20261211 08:15:14.236(UTC) INFO: (StatisticsInserter|81) StatisticCollector increaseStep before send = f[duration=PT2M, source=LOCAL]
+20261211 08:15:14.329(UTC) INFO: (StatisticsInserter|81) StatisticCollector increaseStep after send = f[duration=PT2M, source=LOCAL]
+20261211 08:15:14.354(UTC) INFO: (texture-stats-logger|108) Texture allocations count reached 160 (currently 305)
+20261211 08:15:24.354(UTC) INFO: (texture-stats-logger|108) Texture allocations count reached 320 (currently 502)
+20261211 08:15:34.355(UTC) INFO: (texture-stats-logger|108) Texture allocations count reached 640 (currently 699)
+20261211 08:15:36.156(UTC) INFO: (AWT-EventQueue-1|43) Strategies dialog: io.atrliquidity.BookmapAtrLiquidity true
+20261211 08:15:36.157(UTC) INFO: (AWT-EventQueue-1|43) Loading strategy/indicator C:\Users\Gregski\AppData\Local\Bookmap\Python\build\atr-liquidity-bookmap-8.0-b11-1.0.2.jar io.atrliquidity.BookmapAtrLiquidity addToLayers: true
+20261211 08:15:44.356(UTC) INFO: (texture-stats-logger|108) Texture allocations count reached 1280 (currently 1295)
+20261211 08:15:49.221(UTC) INFO: (AWT-EventQueue-1|43) Strategies dialog: com.rollingprofile.bookmap.RollingProfileAddon true
+20261211 08:15:49.221(UTC) INFO: (AWT-EventQueue-1|43) Loading strategy/indicator C:\Users\Gregski\AppData\Local\Bookmap\Python\build\RollingAndNewYorkVolumeProfile-1.2.2.jar com.rollingprofile.bookmap.RollingProfileAddon addToLayers: true
+20261211 08:15:52.791(UTC) INFO: (Timer-2{velox.gui.aJ.<init>(SourceFile:162)}|167) Platform info:R+-8.0.0 build:11
+20261211 08:15:54.356(UTC) INFO: (texture-stats-logger|108) Texture updates count reached 20 (currently 20)
+20261211 08:16:04.356(UTC) INFO: (texture-stats-logger|108) Texture allocations count reached 2560 (currently 2823)
+20261211 08:16:14.357(UTC) INFO: (texture-stats-logger|108) Texture updates count reached 40 (currently 48)
+20261211 08:16:34.357(UTC) INFO: (texture-stats-logger|108) Texture allocations count reached 5120 (currently 5580)
+20261211 08:16:44.357(UTC) INFO: (texture-stats-logger|108) Texture updates count reached 80 (currently 85)
+20261211 08:17:14.241(UTC) INFO: (StatisticsInserter|81) StatisticCollector increaseStep before send = f[duration=PT4M, source=LOCAL]
+20261211 08:17:14.339(UTC) INFO: (StatisticsInserter|81) StatisticCollector increaseStep after send = f[duration=PT4M, source=LOCAL]
+20261211 08:17:24.361(UTC) INFO: (texture-stats-logger|108) Texture allocations count reached 10240 (currently 10698)
+20261211 08:17:44.362(UTC) INFO: (texture-stats-logger|108) Texture updates count reached 160 (currently 164)
+20261211 08:18:44.366(UTC) INFO: (texture-stats-logger|108) Texture allocations count reached 20480 (currently 20634)
+20261211 08:19:34.369(UTC) INFO: (texture-stats-logger|108) Texture updates count reached 320 (currently 326)
+20261211 08:20:22.074(UTC) WARN: [FW-RITHMIC](Thread-28|205) Rithmic data latency spike detected 506.3698ms
+20261211 08:20:22.074(UTC) WARN: [FW-RITHMIC](Thread-28|205) Rithmic pending bytes: 631
+20261211 08:20:22.076(UTC) INFO: (Thread-28|205) Loaded service: velox.common.service.PerformanceLoggingHelperImpl
+20261211 08:20:22.087(UTC) INFO: (Thread-28|205) Sampling started
+20261211 08:20:22.087(UTC) INFO: (shared-scheduled-executor-service-1-thread-2|86) Starting cleanup of temporary & old files in: C:\Users\Gregski\AppData\Local\Bookmap\Logs\Sampler
+20261211 08:20:22.472(UTC) INFO: (shared-scheduled-executor-service-1-thread-2|86) Cleanup process completed for: C:\Users\Gregski\AppData\Local\Bookmap\Logs\Sampler
+20261211 08:20:22.601(UTC) INFO: (pool-5-thread-1|110) CPU utilization: 0.70,0.24,0.06,0.03,0.15,0.18,0.12,0.03,0.05,0.09,0.06,0.06,0.18,0.00,0.09,0.04,0.04,0.18,0.64,0.03,0.00,0.09,0.00,0.06,0.06,0.03,0.12,0.15,0.06,0.12,0.36,0.15
+20261211 08:20:22.603(UTC) INFO: (pool-5-thread-1|110) CPU Frequency (often incorrect, max = 2495MHz): 2495,2495,2495,2495,2495,2495,2495,2495,2420,2395,2470,2295,2495,2420,2395,2370,2445,2495,2495,2420,2445,2470,2445,2495,2495,2495,2495,2495,2495,2495,2495,2495
+20261211 08:20:32.090(UTC) INFO: (shared-scheduled-executor-service-1-thread-12|186) Automatically stopping sampler after 10 seconds
+20261211 08:20:32.091(UTC) INFO: (shared-scheduled-executor-service-1-thread-12|186) Sampler stopped
+20261211 08:20:54.373(UTC) INFO: (texture-stats-logger|108) Texture allocations count reached 40960 (currently 41119)
+20261211 08:21:14.252(UTC) INFO: (StatisticsInserter|81) StatisticCollector increaseStep before send = f[duration=PT8M, source=LOCAL]
+20261211 08:21:14.340(UTC) INFO: (StatisticsInserter|81) StatisticCollector increaseStep after send = f[duration=PT8M, source=LOCAL]
+20261211 08:21:43.526(UTC) WARN: [FW-RITHMIC](Thread-28|205) Rithmic data latency spike detected 529.6818ms
+20261211 08:21:43.527(UTC) WARN: [FW-RITHMIC](Thread-28|205) Rithmic pending bytes: 432
+20261211 08:21:43.527(UTC) INFO: (Thread-28|205) Sampling started
+20261211 08:21:43.527(UTC) INFO: (shared-scheduled-executor-service-1-thread-6|144) Starting cleanup of temporary & old files in: C:\Users\Gregski\AppData\Local\Bookmap\Logs\Sampler
+20261211 08:21:43.635(UTC) INFO: (shared-scheduled-executor-service-1-thread-6|144) Cleanup process completed for: C:\Users\Gregski\AppData\Local\Bookmap\Logs\Sampler
+20261211 08:21:44.037(UTC) INFO: (pool-5-thread-1|110) CPU utilization: 0.16,0.16,0.03,0.06,0.03,0.16,0.09,0.00,0.00,0.00,0.03,0.06,0.03,0.00,0.00,0.00,0.00,0.87,0.16,0.00,0.00,0.00,0.00,0.06,0.03,0.00,0.03,0.06,0.00,0.03,0.12,0.25
+20261211 08:21:44.038(UTC) INFO: (pool-5-thread-1|110) CPU Frequency (often incorrect, max = 2495MHz): 2495,2495,2495,2495,2495,2495,2495,2495,2495,2420,2495,2495,2495,2420,2395,2445,2395,2495,2495,2420,2420,2420,2495,2495,2495,2495,2495,2495,2495,2495,2495,2495
+20261211 08:21:53.530(UTC) INFO: (shared-scheduled-executor-service-1-thread-5|134) Automatically stopping sampler after 10 seconds
+20261211 08:21:53.531(UTC) INFO: (shared-scheduled-executor-service-1-thread-5|134) Sampler stopped
+20261211 08:23:44.380(UTC) INFO: (texture-stats-logger|108) Texture updates count reached 640 (currently 640)
+20261211 08:23:55.455(UTC) WARN: [FW-RITHMIC](Thread-28|205) Rithmic data latency spike detected 587.371ms
+20261211 08:23:55.455(UTC) WARN: [FW-RITHMIC](Thread-28|205) Rithmic pending bytes: 4697
+20261211 08:23:55.456(UTC) INFO: (Thread-28|205) Sampling started
+20261211 08:23:55.456(UTC) INFO: (shared-scheduled-executor-service-1-thread-3|121) Starting cleanup of temporary & old files in: C:\Users\Gregski\AppData\Local\Bookmap\Logs\Sampler
+20261211 08:23:55.541(UTC) INFO: (shared-scheduled-executor-service-1-thread-3|121) Cleanup process completed for: C:\Users\Gregski\AppData\Local\Bookmap\Logs\Sampler
+20261211 08:23:55.963(UTC) INFO: (pool-5-thread-1|110) CPU utilization: 0.22,0.06,0.00,0.00,0.09,0.00,0.00,0.03,0.00,0.00,0.00,0.00,0.03,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.03,0.03,0.00,0.00,0.16,0.10
+20261211 08:23:55.965(UTC) INFO: (pool-5-thread-1|110) CPU Frequency (often incorrect, max = 2495MHz): 2495,2495,2420,2395,2420,2495,2445,2495,2320,1921,2395,2445,2495,1946,1771,2420,2370,2470,2420,2420,2420,2220,2395,2495,2395,2420,2495,2495,2495,2495,2470,2495
+20261211 08:23:56.018(UTC) WARN: [FW-RITHMIC](Thread-28|205) Rithmic data latency spike detected 564.6422ms
+20261211 08:23:56.019(UTC) WARN: [FW-RITHMIC](Thread-28|205) Rithmic pending bytes: 2326
+20261211 08:23:56.019(UTC) WARN: (Thread-28|205) Attempting to start the sampler, sampler is already running
+20261211 08:24:05.456(UTC) INFO: (shared-scheduled-executor-service-1-thread-9|161) Automatically stopping sampler after 10 seconds
+20261211 08:24:05.457(UTC) INFO: (shared-scheduled-executor-service-1-thread-9|161) Sampler stopped
+20261211 08:24:14.381(UTC) INFO: (texture-stats-logger|108) Texture allocations count reached 81920 (currently 83427)
+20261211 08:26:49.306(UTC) WARN: [FW-RITHMIC](Thread-28|205) Rithmic data latency spike detected 524.2418ms
+20261211 08:26:49.307(UTC) WARN: [FW-RITHMIC](Thread-28|205) Rithmic pending bytes: 1623
+20261211 08:26:49.307(UTC) INFO: (Thread-28|205) Sampling started
+20261211 08:26:49.307(UTC) INFO: (shared-scheduled-executor-service-1-thread-7|157) Starting cleanup of temporary & old files in: C:\Users\Gregski\AppData\Local\Bookmap\Logs\Sampler
+20261211 08:26:49.423(UTC) INFO: (shared-scheduled-executor-service-1-thread-7|157) Cleanup process completed for: C:\Users\Gregski\AppData\Local\Bookmap\Logs\Sampler
+20261211 08:26:49.815(UTC) INFO: (pool-5-thread-1|110) CPU utilization: 0.00,0.28,0.00,0.00,0.00,0.09,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.04,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.03,0.00,0.00,0.00,0.37
+20261211 08:26:49.817(UTC) INFO: (pool-5-thread-1|110) CPU Frequency (often incorrect, max = 2495MHz): 2495,2495,2495,2495,2495,2495,2495,2495,1746,2195,2470,2495,2495,2145,2145,2395,2220,2320,2320,2045,2295,2445,2195,2495,2320,2395,2495,2495,2495,2495,2495,2495
+20261211 08:26:59.309(UTC) INFO: (shared-scheduled-executor-service-1-thread-14|191) Automatically stopping sampler after 10 seconds
+20261211 08:26:59.310(UTC) INFO: (shared-scheduled-executor-service-1-thread-14|191) Sampler stopped
+20261211 08:27:37.093(UTC) WARN: [FW-RITHMIC](Thread-28|205) Rithmic data latency spike detected 534.4086ms
+20261211 08:27:37.093(UTC) WARN: [FW-RITHMIC](Thread-28|205) Rithmic pending bytes: 775
+20261211 08:27:37.094(UTC) INFO: (Thread-28|205) Sampling started
+20261211 08:27:37.094(UTC) INFO: (shared-scheduled-executor-service-1-thread-14|191) Starting cleanup of temporary & old files in: C:\Users\Gregski\AppData\Local\Bookmap\Logs\Sampler
+20261211 08:27:37.172(UTC) INFO: (shared-scheduled-executor-service-1-thread-14|191) Cleanup process completed for: C:\Users\Gregski\AppData\Local\Bookmap\Logs\Sampler
+20261211 08:27:37.602(UTC) INFO: (pool-5-thread-1|110) CPU utilization: 0.06,0.28,0.00,0.00,0.00,0.09,0.03,0.00,0.00,0.00,0.00,0.00,0.03,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.03,0.00,0.00,0.03,0.09,0.16
+20261211 08:27:37.604(UTC) INFO: (pool-5-thread-1|110) CPU Frequency (often incorrect, max = 2495MHz): 2495,2495,2495,2495,2495,2495,2495,2495,1846,1846,2495,2470,2495,2270,2270,2195,2170,1996,1971,2020,2170,2345,2470,2495,2445,2420,2370,2495,2495,2495,2495,2495
+20261211 08:27:47.096(UTC) INFO: (shared-scheduled-executor-service-1-thread-5|134) Automatically stopping sampler after 10 seconds
+20261211 08:27:47.097(UTC) INFO: (shared-scheduled-executor-service-1-thread-5|134) Sampler stopped
+20261211 08:28:54.395(UTC) INFO: (texture-stats-logger|108) Texture allocations count reached 163840 (currently 164653)
+20261211 08:29:14.278(UTC) INFO: (StatisticsInserter|81) StatisticCollector increaseStep before send = f[duration=PT16M, source=LOCAL]
+20261211 08:29:14.357(UTC) INFO: (StatisticsInserter|81) StatisticCollector increaseStep after send = f[duration=PT16M, source=LOCAL]
+20261211 08:32:04.401(UTC) INFO: (texture-stats-logger|108) Texture updates count reached 1280 (currently 1281)
