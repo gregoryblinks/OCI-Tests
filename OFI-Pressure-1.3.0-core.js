@@ -808,19 +808,28 @@ PressureEngine.prototype.finish = function (availableNs) {
         "; orders=" + this.book.orderCount() + "; quote-state filter=OFF";
 };
 
-// Display numbers use the same signed, one-decimal format as Bookmap's Z labels.
-const bubbleNumber = new Intl.NumberFormat('en-US', {
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1,
-    useGrouping: false,
-    signDisplay: 'always'
-});
+// Bookmap formats the decimal representation to one place, rounding ties away
+// from zero. Rounding the binary float directly would label 2.55 as +2.5.
+function formatBubbleScore(value) {
+    const [mantissa, exponent] = Math.abs(value).toExponential().split('e');
+    const digits = mantissa.replace('.', '');
+    const shift = Number(exponent) + 2 - digits.length;
+    let tenths = BigInt(digits);
+    if (shift >= 0) {
+        tenths *= 10n ** BigInt(shift);
+    } else {
+        const divisor = 10n ** BigInt(-shift);
+        tenths = (tenths + divisor / 2n) / divisor;
+    }
+    const sign = value < 0 || Object.is(value, -0) ? '-' : '+';
+    return sign + String(tenths / 10n) + '.' + String(tenths % 10n);
+}
 
 function bubbleLabel(record, config, saveFailed) {
     if (saveFailed) return 'SAVE!';
     if (Number.isFinite(record.z)) {
         const suffix = record.benchmark_reached ? '' : '*';
-        return 'Z' + bubbleNumber.format(record.z) + suffix;
+        return 'Z' + formatBubbleScore(record.z) + suffix;
     }
     if (record.scoreStatus === 'WARMUP') return 'W' + record.prior_sample_count + '/' + config.warmup;
     if (record.scoreStatus === 'FLAT_BASELINE') return 'FLAT';
@@ -855,6 +864,25 @@ function bubbleFor(record, config, writerAccepted = true, writerFailed = false) 
         outline: '#ffffff',
         outlineWidth: 1.5
     };
+}
+
+// The v1 editor supplies bars only. Register an explicit availability message
+// there so adding the file cannot produce a misleading score.
+if (typeof indicator === 'function') {
+    indicator({
+        apiVersion: 1,
+        id: 'ofi_pressure',
+        name: 'OFI Pressure (order feed required)',
+        pane: 'overlay',
+        params: [],
+        compute: function (data, ta) {
+            return {stats: [{
+                corner: 'tr',
+                color: '#ffd54f',
+                text: 'OFI Pressure unavailable. API v1 does not provide individual order updates.'
+            }]};
+        }
+    });
 }
 
 if (typeof module !== 'undefined' && module.exports) {
