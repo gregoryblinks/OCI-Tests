@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>One-minute price response • Minute Flow</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#142d37;font:15px/1.49 system-ui,sans-serif; font-variant-numeric:tabular-nums}main{width:min(1100px,94%);margin:30px auto 50px}h1,h2,p{margin:0}h1{font-size:clamp(26px,4.5vw,39px);line-height:1.15;letter-spacing:-1.3px;font-weight:680;margin:5px 0 10px}h2{font-size:17px;font-weight:650}p{color:#4b606a}.cap{font:700 11px/1.5 system-ui;letter-spacing:1.5px;text-transform:uppercase;color:#136659}header,.row,.legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.row{margin-bottom:13px}.buttons{display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,select{border:1px solid #b9c9cc;background:white;color:#193743;padding:9px 13px;border-radius:7px;cursor:pointer;font:600 14px system-ui}.solid{background:#124d4c;color:white;border:1px solid #124d4c}button:hover,select:hover{border-color:#006d71;box-shadow:0 1px 3px #18313319}button:disabled{opacity:.42;cursor:default}#source{color:#91511d;background:#fff2d6;font-weight:650;padding:4px 10px;border-radius:5px;font-size:13px;overflow-wrap:anywhere}#source.local{color:#155a53;background:#dcf6ec}.toolbar,.box,details{background:#fff;border:1px solid #d5dfe0;border-radius:12px;padding:19px 22px}.toolbar{margin:20px 0 14px}.controls{display:flex;gap:14px;align-items:end;flex-wrap:wrap}label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13px}.slider{flex:1;min-width:190px;align-self:center}input{accent-color:#14766f;width:100%;margin:4px 0 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);background:#102e3c;color:white;border-radius:12px;gap:1px;overflow:hidden}.stats>div{padding:18px 22px}.stats>div+div{border-left:1px solid #31515f}.stats span{color:#bfced4;font-size:13px}.stats strong{font:600 clamp(21px,3.8vw,33px)/1.2 system-ui;display:block;margin:4px 0;letter-spacing:-1px}.stats>div:last-child{background:#164847}.stats small{color:#c3d6e0}.cols{display:grid;grid-template-columns:1.85fr 1fr;gap:14px;margin:14px 0}.box{min-width:0}.legend{justify-content:flex-start;gap:15px;margin-top:8px;font-size:12px;color:#4b606a}.legend i{font-style:normal;font-size:17px;vertical-align:-1px}#chart{display:block;width:100%;margin:7px auto 0}#note{margin:12px 0 0;font-size:15px;font-weight:520;color:#164847}dl{margin:10px 0 12px}dt,dd{margin:0;padding:7px 0;border-bottom:1px solid #ebefef}dt{float:left;clear:both;font-size:14px;color:#4b606a}dd{text-align:right;font-size:14px;font-weight:650}.sub,#info{font-size:13px;color:#52666e}#info{margin-top:8px}#error{color:#a73522;padding-top:5px;font-size:14px}#error:empty{display:none}details{margin:9px 0;padding:13px 22px}summary{cursor:pointer;font-weight:650}details p{max-width:96ch;margin:9px 0}code{font-size:13px;color:#0f514e;overflow-wrap:anywhere}a{color:#0a665d}.st{margin:12px 0 6px;padding-top:14px;border-top:1px solid #dae1e2}.smallbtn{padding:7px 11px}footer{font-size:12px;color:#52666e;margin:20px 0}.charttitle{display:flex;justify-content:space-between;gap:7px;align-items:center;flex-wrap:wrap}
+@media(max-width:820px){.cols{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stats>div{padding:14px}.toolbar,.box{padding:15px}.slider{flex-basis:100%}main{margin-top:18px}.controls{gap:9px}#source{max-width:100%}}
+</style></head>
+<body><main>
+<noscript>Download this file and open it in a browser with JavaScript enabled to run the interactive example.</noscript>
+<header><div><div class="cap">Minute Flow &nbsp; / &nbsp; Research</div><h1>One-minute price response</h1></div>
+<div class="buttons"><button id="reset">Load example</button><button id="import" class="solid">Open .mf3 or CSV</button><input id="file" type="file" accept=".mf3,.csv" hidden></div></header>
+<p>How far did the midpoint move compared with minutes that had similar buying or selling pressure?</p>
+<div class="toolbar">
+<div class="row"><span id="source"></span><div class="buttons"><button class="smallbtn" id="prev" aria-label="Previous minute">←</button><b id="when"></b><button class="smallbtn" id="next" aria-label="Next minute">→</button></div></div>
+<div class="controls">
+<label>Pressure measure<select id="model"><option value="0">Raw Delta</option><option id="adj" value="1">Delta / opposing depth</option></select></label>
+<label>Prior minutes<select id="window"><option>15</option><option>30</option><option selected>60</option><option>120</option><option>240</option></select></label>
+<label class="slider"><span id="pos">Selected minute</span><input id="cursor" type="range" min="0" max="120" value="120"></label>
+</div><p id="info"></p><div id="error" role="alert"></div></div>
+<section class="stats" aria-live="polite">
+<div><span>Raw Delta</span><strong id="delta"></strong><small>contracts</small></div>
+<div><span>Actual move</span><strong id="move"></strong><small>midpoint ticks</small></div>
+<div><span>Typical move</span><strong id="est"></strong><small>fitted ticks</small></div>
+<div><span>Gap along flow</span><strong id="gap"></strong><small>ticks vs typical</small></div></section>
+<div class="cols"><section class="box">
+<div class="charttitle"><h2>Price change vs pressure</h2><span class="sub" id="count"></span></div>
+<div class="legend"><span><i style="color:#8199ab">●</i> Earlier minutes</span><span><i style="color:#0f776e">━</i> Typical move</span><span><i style="color:#c05b1d">◆</i> Selected minute</span></div>
+<svg id="chart" viewBox="0 0 620 305" role="img" aria-label="Scatter plot of signed order flow and change in midpoint in ticks"></svg>
+<p id="note"></p>
+</section>
+<section class="box"><h2>Displayed liquidity</h2><dl>
+<dt>Average bid size</dt><dd id="bid"></dd><dt>Average ask size</dt><dd id="ask"></dd>
+<dt>Prior opposing depth</dt><dd id="prior"></dd></dl>
+<p class="sub" id="dnote"></p><h2 class="st">Typical error</h2>
+<p class="sub" id="errnote"></p>
+<dl><dt>Raw Delta</dt><dd id="err0"></dd><dt>Depth-adjusted Delta</dt><dd id="err1"></dd></dl>
+<p class="sub" id="errdetail"></p>
+</section></div>
+<details><summary>Open a saved Bookmap minute file or a CSV</summary>
+<p>Choose one contract at a time. This calculator works in a modern browser and reads only the file you select. A local file stays on your device. There is no connection to Bookmap. Reopen the file to see new minutes.</p>
+<p>For Minute Flow v3 or v3.1, open a copy of the relevant <code>.mf3</code> file in <code>%USERPROFILE%\.minute-flow\v3</code> on Windows or <code>~/.minute-flow/v3</code> on other systems. The journal stores the opening and closing midpoint in ticks and aggressive volume. If a minute was recorded twice, the latest intact entry takes precedence. It lacks time-weighted bid and ask quantities. File names are hashes, so verify the contract and dates separately. Minutes without usable midpoint data are omitted.</p>
+<p>For a depth comparison, supply a comma-delimited CSV for one contract with this header and UTC timestamps on whole minutes. Use positive bid and ask quantities in contracts, summed over the same levels every minute and weighted by time. Leave both blank if unavailable. The move is the signed midpoint change in ticks. Decimal half ticks are valid.</p>
+<code>time,delta,move,bid,ask<br>2026-03-10T14:30:00Z,120,1,140,100</code>
+<p><button id="export">Download the simulated CSV</button></p>
+</details>
+<details><summary>Calculation and interpretation</summary>
+<p><b>Depth.</b> At each event, sum displayed quantities separately on each side across your chosen number of ranks, for example ten. Multiply each total by the seconds it stayed in force, including the last interval to the close, then divide the sums by 60. Omit minutes with incomplete book coverage. Hidden size and replenishment limit what displayed quantity can establish.</p>
+<p>For example, 80 ask contracts displayed for 40 seconds and 140 for 20 seconds yield an average of 100 contracts. A following minute with Delta of +120 gives a pressure measure of +1.20. This measures net buying relative to recent displayed size. The same liquidity can be replenished many times.</p><p><b>Price.</b> Delta counts aggressive buys minus aggressive sells. The quoted midpoint is half the sum of the best bid and best ask. The actual change is the closing midpoint minus the opening midpoint in ticks. This captures the net move. A round trip can end flat.</p>
+<p><b>Benchmark.</b> For each selected minute, fit <code>move = a + b × pressure</code> using ordinary least squares on the preceding window, requiring at least 15 usable rows and variation in pressure. The selected minute is excluded. In adjusted mode, divide signed Delta by the preceding minute’s average ask depth for net buying, or bid depth for net selling. This provides a baseline from before the current flow. Each training row uses its own preceding depth. Zero Delta gives zero pressure and no directional gap.</p>
+<p><b>Gap.</b> Multiply actual minus typical by the sign of Delta. A positive result means more movement in the direction of the flow than the fit implied. A negative result means less. Always inspect the signs of both moves. Look for strong buying with repeated ask refills at a level that holds, or strong selling with repeated bid refills. A gap alone cannot identify passive absorption. Small net Delta can mask large flows on both sides.</p>
+<p><b>Checks.</b> Calendar gaps do not count as zero. The lookback uses previous available records and may cross sessions. Adjusted pressure requires adjacent one-minute data. Mean absolute error uses earlier minutes, each evaluated with its own prior fit. When depth is available, both models use the same test minutes. Lower error indicates a closer historical fit. No intraday seasonality or news filters are applied.</p></details>
+<details><summary>Evidence and scope</summary>
+<p>The sample is synthetic and designed to demonstrate the calculations. The depth adjustment and the lookback are research choices. Always test them on separate sessions for each instrument. This is a same-minute association, with no causal interpretation or next-minute trading signal.</p>
+<p><a href="https://www.cmegroup.com/education/articles-and-reports/understanding-the-cme-liquidity-tool-methodology">CME Group, liquidity measurement</a> · <a href="https://www.cmegroup.com/articles/2025/reassessing-liquidity-beyond-order-book-depth.html">CME Group, ES depth and fill quality</a> · <a href="https://www.cftc.gov/sites/default/files/idc/groups/public/%40economicanalysis/documents/file/oce_trader_positions.pdf">Onur, Roberts and Tuzun, Table I</a> · <a href="https://arxiv.org/abs/1011.6402">Cont, Kukanov and Stoikov, order book events</a></p></details>
+<footer>Read-only research calculator &nbsp; · &nbsp; All times UTC &nbsp; · &nbsp; Local processing</footer>
+<script>
+'use strict';
+// Read a Minute Flow v3/v3.1 journal in memory. All fixed-width fields are big-endian.
+function parseJournal(buffer) {
+  const view = new DataView(buffer);
+  const bytes = new Uint8Array(buffer);
+  const lookup = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let v = i;
+    for (let j = 0; j < 8; j++) v = (v >>> 1) ^ ((v & 1) ? 0x82f63b78 : 0);
+    lookup[i] = v;
+  }
+  function crc32c(start, end) {
+    let c = 0xffffffff;
+    for (let i = start; i < end; i++) c = (c >>> 8) ^ lookup[(c ^ bytes[i]) & 255];
+    return (~c) >>> 0;
+  }
+  // Validate six variable-length rank vectors even though none represents resting depth.
+  function validRanks(i, end) {
+    for (let k = 0; k < 6; k++) {
+      if (i >= end) return false;
+      const n = bytes[i++];
+      if (n > 50) return false;
+      for (let rank = 0; rank < n; rank++) {
+        for (let j = 0; ; j++) {
+          if (i >= end || (j === 9 && bytes[i] > 1)) return false;
+          if (bytes[i++] < 128) break;
+        }
+      }
+    }
+    return i === end;
+  }
+  const byTime = new Map();
+  let skipped = 0, at = 0, gap = false;
+  while (at < bytes.length) {
+    const p = at + 10;
+    const size = p <= bytes.length && view.getUint32(at) === 0x4d463301
+      ? view.getUint16(at + 4) : 0;
+    const end = p + size;
+    if (size < 8 || size > 4086 || end > bytes.length ||
+        crc32c(p, end) !== view.getUint32(at + 6)) {
+      if (!gap) skipped++;
+      gap = true;
+      at++;
+      continue;
+    }
+    gap = false;
+    at = end;
+    const ns = view.getBigInt64(p);
+    if (size < 80 || ns < 0n || ns % 60000000000n !== 0n ||
+        bytes[p + 8] > 50 || bytes[p + 9] > 3 || !validRanks(p + 74, end)) {
+      skipped++;
+      continue;
+    }
+    const t = Number(ns / 1000000n);
+    const buys = view.getBigInt64(p + 10), sells = view.getBigInt64(p + 18);
+    const open = view.getFloat64(p + 26), close = view.getFloat64(p + 34);
+    const delta = Number(buys - sells), move = close - open;
+    if (buys < 0n || sells < 0n || !Number.isSafeInteger(delta) ||
+        open <= 0 || close <= 0 || !Number.isFinite(move)) {
+      byTime.delete(t); // A later trade-only replacement supersedes older data.
+      skipped++;
+      continue;
+    }
+    byTime.set(t, {t, delta, move, bid: null, ask: null});
+  }
+  return {rows: Array.from(byTime.values()).sort((a, b) => a.t - b.t), skipped};
+}
+const $=id=>document.getElementById(id);
+function put(id,v){$(id).textContent=v}
+const finite=Number.isFinite;
+function num(v,dec=1,signed=false) {
+ if(!finite(v))return '—';
+ let z=Number(v.toFixed(dec));
+ return (z<0?'−':signed&&z>0?'+':'')+Math.abs(z).toLocaleString('en-US',{maximumFractionDigits:dec});
+}
+const signed=v=>num(v,1,true);
+function sample(){
+ let seed=381, r=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+ let b=[];
+ for(let i=0;i<122;i++){
+  const t=Date.UTC(2026,2,10,14,30+i),delta=Math.round((r()+r()-1)*275), bid=Math.round(65+155*r()), ask=i===120?100:Math.round(65+155*r());
+  let x=delta/(i===0?120:delta>=0?b[i-1].ask:b[i-1].bid);
+  const move=Math.round(2*(5*x+5*(r()+r()-1)))/2;
+  b.push({t,delta:delta||0,move:move||0,bid,ask});
+ }
+ Object.assign(b.at(-1),{delta:120,move:1,bid:146,ask:135});
+ return b;
+}
+function csv(text) {
+ const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/);
+ if(lines.shift().toLowerCase().replace(/\s/g,'')!=='time,delta,move,bid,ask')throw Error('Use the CSV column names shown under “Open a saved Bookmap minute file or a CSV”.');
+ const rows=[],ts=new Set();
+ for(const [j,l] of lines.entries()) {
+  if(!l.trim())continue;
+  const cells=l.split(',').map(s=>s.trim());
+  const [stamp,d,m,b,a]=cells;
+  const t=Date.parse(stamp),delta=Number(d),move=Number(m),bid=b?Number(b):null,ask=a?Number(a):null;
+  if(cells.length!==5||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00(?:\.000)?Z$/.test(stamp)||!finite(t)||ts.has(t)||
+     !d||!m||!Number.isSafeInteger(delta)||!finite(move)||Math.abs(move)>1e8||
+     (b||a)&&(!finite(bid)||!finite(ask)||bid<=0||ask<=0||Math.min(bid,ask)<1e-8)) throw Error('Check CSV line '+(j+2)+' for invalid values or a duplicate minute.');
+  rows.push({t,delta,move,bid,ask}); ts.add(t);
+ }
+ return {rows:rows.sort((a,b)=>a.t-b.t),skipped:0};
+}
+let data=[],hasDepth=false;
+function load(rows,label,local,skipped){
+ if(!rows.length)throw Error('No usable minutes. Choose a Minute Flow v3 or v3.1 file with valid midpoint data, or try the example CSV.');
+ data=rows;
+ hasDepth=rows.some(r=>r.bid>0&&r.ask>0);
+ for(let i=0;i<rows.length;i++){
+  let v=rows[i],p=rows[i-1],prev=p&&v.t-p.t===60000&&p.bid>0&&p.ask>0;
+  v.depth=prev&&v.delta!==0?(v.delta>0?p.ask:p.bid):null;
+  v.x=[v.delta,prev?(v.delta===0?0:v.delta/v.depth):null];
+ }
+ $('source').className=local?'local':'';
+ put('source',label);put('error','');
+ $('adj').disabled=!hasDepth;$('model').value=hasDepth?'1':'0';
+ $('cursor').max=rows.length-1;$('cursor').value=rows.length-1;
+ put('info',rows.length.toLocaleString('en-US')+' usable minutes'+(skipped?' · '+skipped+' invalid regions or unusable records skipped':'')+' · '+(hasDepth?'Depth adjustment uses the previous minute.':'No resting depth recorded. Only the raw Delta benchmark is available.'));
+ render();
+}
+function fit(i,k,w) {
+ const pts=[];let mx=0,my=0,xx=0,xy=0,lo=Infinity,hi=-Infinity;
+ for(let j=Math.max(0,i-w);j<i;j++){
+  const x=data[j].x[k],y=data[j].move;
+  if(!finite(x))continue;
+  pts.push([x,y]);const dx=x-mx;
+  mx+=dx/pts.length;my+=(y-my)/pts.length;
+  xx+=dx*(x-mx);xy+=dx*(y-my);
+  lo=Math.min(lo,x);hi=Math.max(hi,x);
+ }
+ const b=pts.length>=15&&hi>lo&&xx>0?xy/xx:null;
+ const a=finite(b)?my-b*mx:null,cur=data[i].x[k];
+ const expected=finite(b)&&finite(cur)?a+b*cur:null;
+ return {a,b,pts,expected,lo,hi};
+}
+function errors(i,w){
+ let sum0=0,sum1=0,n=0;
+ for(let j=Math.max(15,i-w);j<i;j++){
+  const f=fit(j,0,w).expected,g=hasDepth?fit(j,1,w).expected:0;
+  if(!finite(f)||!finite(g))continue;
+  sum0+=Math.abs(data[j].move-f);sum1+=Math.abs(data[j].move-g);n++;
+ }
+ put('err0',n?num(sum0/n,2)+' ticks':'—');put('err1',n&&hasDepth?num(sum1/n,2)+' ticks':'—');
+ put('errnote',n?'Mean absolute error over '+n+' earlier minutes, each scored using only its prior data.':'Advance to later minutes for a comparison with earlier errors.');
+ put('errdetail',hasDepth?'Compare the two errors on the same minutes. A smaller value means closer estimates.':'The basic model uses buys minus sells in contracts. Depth data would enable a second model.');
+}
+function plot(f,k,x,y){
+ const svg=$('chart'),p=f.pts;
+ const nice=z=>{let base=10**Math.floor(Math.log10(z||1));return Math.ceil(z/base)*base};
+ const xlim=nice(Math.max(...p.map(v=>Math.abs(v[0])),Math.abs(x||0),k?0.01:1)*1.06);
+ const ylim=nice(Math.max(...p.map(v=>Math.abs(v[1])),Math.abs(y),Math.abs(f.expected||0),1)*1.12);
+ const X=v=>325+244*v/xlim,Y=v=>138-102*v/ylim;
+ const line=(x1,y1,x2,y2,c,w=1,dash='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
+ const txt=(xa,ya,str,anchor='middle')=>'<text x="'+xa+'" y="'+ya+'" fill="#47616d" font-size="13" text-anchor="'+anchor+'">'+str+'</text>';
+ let out=txt(10,16,'Midpoint change (ticks)','start');
+ for(let i=-2;i<=2;i++){
+  let a=i*xlim/2,b=i*ylim/2,c=i===0?'#99adb5':'#e5e9ec';
+  out+=line(81,Y(b),569,Y(b),c)+line(X(a),36,X(a),240,c)+txt(68,Y(b)+5,num(b,2),'end')+txt(X(a),262,num(a,k?3:1));
+ }
+ out+=txt(325,293,k?'Delta / prior opposing depth':'Raw Delta (contracts)');
+ for(let [vx,vy] of p)out+='<circle cx="'+X(vx)+'" cy="'+Y(vy)+'" r="4.3" fill="#657f97" opacity=".58"><title>'+num(vx,3,true)+' → '+signed(vy)+' ticks</title></circle>';
+ if(finite(f.b)){
+  const xa=X(f.lo),xb=X(f.hi),ya=Y(f.a+f.lo*f.b),yb=Y(f.a+f.hi*f.b);
+  out+='<clipPath id="bounds"><rect x="81" y="36" width="488" height="204"/></clipPath><g clip-path="url(#bounds)">'+line(xa,ya,xb,yb,'#0e766c',2.8)+'</g>';
+ }
+ if(finite(x)){
+  const u=X(x),v=Y(y);
+  if(finite(f.expected)){
+   const h=Y(f.expected);
+   out+=line(u,h,u,v,'#c05b1d',2.3,'4 3')+'<circle cx="'+u+'" cy="'+h+'" r="5.6" fill="white" stroke="#0e766c" stroke-width="2.5"/>';
+  }
+  out+='<rect x="'+(u-6)+'" y="'+(v-6)+'" width="12" height="12" transform="rotate(45 '+u+' '+v+')" stroke="white" stroke-width="1.5" fill="#c05b1d"/>';
+ }
+ svg.innerHTML=out;
+}
+function render(){
+ const i=+$('cursor').value,k=+$('model').value,w=+$('window').value;
+ const r=data[i],f=fit(i,k,w),x=r.x[k],pred=f.expected;
+ const gap=finite(pred)&&r.delta!==0?Math.sign(r.delta)*(r.move-pred):null;
+ put('pos','Minute '+(i+1).toLocaleString('en-US')+' of '+data.length.toLocaleString('en-US'));
+ put('when',new Date(r.t).toISOString().slice(0,16).replace('T',' ')+' UTC');
+ $('prev').disabled=i===0;$('next').disabled=i===data.length-1;
+ put('delta',signed(r.delta));put('move',signed(r.move));put('est',signed(pred));put('gap',signed(gap));
+ put('count',f.pts.length+' observations in fit window');
+ put('bid',num(r.bid));put('ask',num(r.ask));put('prior',num(r.depth));
+ put('dnote',hasDepth?'Average contracts per side during this minute. '+(r.delta?'Net '+(r.delta>0?'buying uses prior asks.':'selling uses prior bids.'):'Zero Delta has no opposing side.'):'The journal stores flow and midpoint changes. Use a CSV with time-weighted bid and ask totals for depth analysis.');
+ let note;
+ if(!finite(x))note='There is no depth for the immediately preceding minute. Choose Raw Delta or move forward.';
+ else if(!finite(pred))note='A fit requires at least 15 prior usable observations with varying pressure.';
+ else if(!finite(gap))note='Delta is zero. There is no direction for comparison.';
+ else {
+  let v=num(Math.abs(gap),1);
+  note=Number(v)===0?'The move matched the fit to one decimal place.':v+' ticks '+(gap>0?'more':'less')+' in the '+(r.delta>0?'buy':'sell')+' direction than the fitted move.';
+  if(x<f.lo||x>f.hi)note+=' Pressure is outside the earlier range. Treat this estimate cautiously.';
+  if(f.b<=0)note+=' The fitted slope is nonpositive. Check the sample before interpreting this gap.';
+ }
+ put('note',note);plot(f,k,x,r.move);errors(i,w);
+}
+function example(){load(sample(),'Simulated example • 10 levels per side',false,0)}
+$('reset').onclick=example;$('import').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;e.target.value='';
+ try{
+  if(file.size>200*1024*1024)throw Error('Choose a file smaller than 200 MB.');
+  const result=/\.csv$/i.test(file.name)?csv(await file.text()):parseJournal(await file.arrayBuffer());
+  load(result.rows,'Local file • '+file.name,true,result.skipped);
+ }catch(e){put('error','File not loaded. '+e.message+' The previous data is still displayed.')}
+};
+$('prev').onclick=()=>{$('cursor').stepDown();render()};$('next').onclick=()=>{$('cursor').stepUp();render()};
+$('cursor').oninput=render;$('model').onchange=render;$('window').onchange=render;
+$('export').onclick=()=>{
+ const lines=sample().map(r=>[new Date(r.t).toISOString(),r.delta,r.move,r.bid,r.ask].join(','));
+ const blob=new Blob(['time,delta,move,bid,ask\n'+lines.join('\n')+'\n'],{type:'text/csv'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='simulated-flow.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+example();
+</script></body></html>
